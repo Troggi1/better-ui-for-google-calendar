@@ -1,0 +1,1227 @@
+/* ==========================================================================
+   Better UI for Google Calendar (Fluent Design Stylesheet)
+   All theme rules are scoped under html[data-ol-enabled="true"] so disabling
+   restores native Google Calendar immediately — while the Settings Drawer &
+   Gear Menu link remain available so you can always re-enable it.
+   ========================================================================== */
+
+/* ---------- Base Tokens & Light Mode ---------- */
+html[data-ol-enabled="true"] {
+  --ol-accent: #0F6CBD;
+  --ol-accent-rgb: 15, 108, 189;
+  --ol-accent-hover: #115EA3;
+  --ol-accent-active: #0E4775;
+  --ol-accent-soft: #EBF3FC;
+  --ol-accent-soft-hover: #CFE4FA;
+  --ol-on-accent: #FFFFFF;
+  --ol-header-bg: #0F6CBD;
+  --ol-on-header: #FFFFFF;
+
+  --ol-radius: 4px;
+  --ol-radius-lg: 8px;
+  --ol-event-bar-w: 4px;
+  --ol-event-font-size: 12px;
+  --ol-weekend-alpha: 0.055;
+  --ol-allday-alpha: 0.11;
+  --ol-work-start-pct: 33.333%;
+  --ol-work-end-pct: 75%;
+  --ol-now-color: var(--ol-accent);
+
+  /* Light Fluent Surfaces */
+  --ol-bg-canvas: #F5F5F5;
+  --ol-bg-surface: #FFFFFF;
+  --ol-bg-sidebar: #F3F2F1;
+  --ol-bg-ribbon: #FAF9F8;
+  --ol-bg-elevated: #FFFFFF;
+  --ol-bg-hover: #EAEAEA;
+  --ol-bg-active: #E0E0E0;
+  --ol-bg-input: #FFFFFF;
+  --ol-border: #E1DFDD;
+  --ol-border-subtle: #EDEBE9;
+  --ol-border-grid: #E6E6E6;
+  --ol-text-primary: #242424;
+  --ol-text-secondary: #605E5C;
+  --ol-text-muted: #797775;
+  --ol-nonwork-bg: rgba(0, 0, 0, 0.032);
+  --ol-weekend-bg: rgba(0, 0, 0, var(--ol-weekend-alpha));
+  --ol-today-col-bg: rgba(var(--ol-accent-rgb), 0.045);
+  --ol-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.08), 0 0 2px rgba(0, 0, 0, 0.04);
+  --ol-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12), 0 0 2px rgba(0, 0, 0, 0.06);
+  --ol-shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.16), 0 0 2px rgba(0, 0, 0, 0.08);
+  --ol-scrollbar-thumb: rgba(0, 0, 0, 0.22);
+
+  color-scheme: light;
+}
+
+/* ---------- Dark Mode (Fluent 2 Dark) ---------- */
+html[data-ol-enabled="true"][data-ol-theme="dark"] {
+  --ol-bg-canvas: #141414;
+  --ol-bg-surface: #1B1A19;
+  --ol-bg-sidebar: #1F1F1F;
+  --ol-bg-ribbon: #252423;
+  --ol-bg-elevated: #292929;
+  --ol-bg-hover: #323130;
+  --ol-bg-active: #3B3A39;
+  --ol-bg-input: #252423;
+  --ol-border: #3B3A39;
+  --ol-border-subtle: #2D2C2B;
+  --ol-border-grid: #2D2C2B;
+  --ol-text-primary: #F3F2F1;
+  --ol-text-secondary: #C8C6C4;
+  --ol-text-muted: #A19F9D;
+  --ol-nonwork-bg: rgba(0, 0, 0, 0.24);
+  --ol-weekend-bg: rgba(255, 255, 255, var(--ol-weekend-alpha));
+  --ol-today-col-bg: rgba(var(--ol-accent-rgb), 0.09);
+  --ol-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.32);
+  --ol-shadow-md: 0 6px 16px rgba(0, 0, 0, 0.44);
+  --ol-shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.56);
+  --ol-scrollbar-thumb: rgba(255, 255, 255, 0.22);
+
+  color-scheme: dark;
+}
+
+/* ---------- Override Google Calendar Material 3 & Legacy Tokens ---------- */
+html[data-ol-enabled="true"],
+html[data-ol-enabled="true"] body {
+  --gm3-sys-color-background: var(--ol-bg-surface) !important;
+  --gm3-sys-color-on-background: var(--ol-text-primary) !important;
+  --gm3-sys-color-surface: var(--ol-bg-surface) !important;
+  --gm3-sys-color-surface-dim: var(--ol-bg-canvas) !important;
+  --gm3-sys-color-surface-bright: var(--ol-bg-elevated) !important;
+  --gm3-sys-color-surface-container-lowest: var(--ol-bg-surface) !important;
+  --gm3-sys-color-surface-container-low: var(--ol-bg-canvas) !important;
+  --gm3-sys-color-surface-container: var(--ol-bg-sidebar) !important;
+  --gm3-sys-color-surface-container-high: var(--ol-bg-elevated) !important;
+  --gm3-sys-color-surface-container-highest: var(--ol-bg-hover) !important;
+  --gm3-sys-color-surface-variant: var(--ol-bg-hover) !important;
+  --gm3-sys-color-on-surface: var(--ol-text-primary) !important;
+  --gm3-sys-color-on-surface-variant: var(--ol-text-secondary) !important;
+  --gm3-sys-color-outline: var(--ol-border) !important;
+  --gm3-sys-color-outline-variant: var(--ol-border-grid) !important;
+  --gm3-sys-color-primary: var(--ol-accent) !important;
+  --gm3-sys-color-on-primary: var(--ol-on-accent) !important;
+  --gm3-sys-color-primary-container: var(--ol-accent-soft) !important;
+  --gm3-sys-color-on-primary-container: var(--ol-accent) !important;
+  --gm3-sys-color-secondary-container: var(--ol-accent-soft) !important;
+  --gm3-sys-color-on-secondary-container: var(--ol-text-primary) !important;
+
+  --surface: var(--ol-bg-surface) !important;
+  --surface-1: var(--ol-bg-canvas) !important;
+  --surface-2: var(--ol-bg-sidebar) !important;
+  --surface-3: var(--ol-bg-elevated) !important;
+  --on-surface: var(--ol-text-primary) !important;
+  --on-surface-variant: var(--ol-text-secondary) !important;
+  --hairline: var(--ol-border-grid) !important;
+  --primary: var(--ol-accent) !important;
+  --on-primary: var(--ol-on-accent) !important;
+  --primary-variant: var(--ol-accent-hover) !important;
+  --textfield-surface: var(--ol-bg-input) !important;
+
+  background-color: var(--ol-bg-canvas) !important;
+  color: var(--ol-text-primary) !important;
+  overflow: hidden !important;
+}
+
+/* ---------- Typography (Fluent Segoe UI / System / Google Sans) ---------- */
+html[data-ol-enabled="true"][data-ol-font="segoe"],
+html[data-ol-enabled="true"][data-ol-font="segoe"] body {
+  --gm3-ref-typeface-brand: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif !important;
+  --gm3-ref-typeface-plain: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif !important;
+}
+
+html[data-ol-enabled="true"][data-ol-font="segoe"],
+html[data-ol-enabled="true"][data-ol-font="segoe"] body,
+html[data-ol-enabled="true"][data-ol-font="segoe"] button,
+html[data-ol-enabled="true"][data-ol-font="segoe"] input,
+html[data-ol-enabled="true"][data-ol-font="segoe"] textarea,
+html[data-ol-enabled="true"][data-ol-font="segoe"] select,
+html[data-ol-enabled="true"][data-ol-font="segoe"] h1,
+html[data-ol-enabled="true"][data-ol-font="segoe"] h2,
+html[data-ol-enabled="true"][data-ol-font="segoe"] [role="columnheader"],
+html[data-ol-enabled="true"][data-ol-font="segoe"] [role="columnheader"] *,
+html[data-ol-enabled="true"][data-ol-font="segoe"] [data-ol-event-styled="true"],
+html[data-ol-enabled="true"][data-ol-font="segoe"] [data-ol-event-styled="true"] *,
+html[data-ol-enabled="true"][data-ol-font="segoe"] [data-ol-minical="true"] *,
+html[data-ol-enabled="true"][data-ol-font="segoe"] #ol-action-ribbon,
+html[data-ol-enabled="true"][data-ol-font="segoe"] #ol-action-ribbon * {
+  font-family: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif !important;
+}
+
+html[data-ol-enabled="true"][data-ol-font="system"],
+html[data-ol-enabled="true"][data-ol-font="system"] body {
+  --gm3-ref-typeface-brand: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif !important;
+  --gm3-ref-typeface-plain: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif !important;
+}
+
+html[data-ol-enabled="true"][data-ol-font="system"],
+html[data-ol-enabled="true"][data-ol-font="system"] body,
+html[data-ol-enabled="true"][data-ol-font="system"] button,
+html[data-ol-enabled="true"][data-ol-font="system"] input,
+html[data-ol-enabled="true"][data-ol-font="system"] textarea,
+html[data-ol-enabled="true"][data-ol-font="system"] select,
+html[data-ol-enabled="true"][data-ol-font="system"] h1,
+html[data-ol-enabled="true"][data-ol-font="system"] h2,
+html[data-ol-enabled="true"][data-ol-font="system"] [role="columnheader"],
+html[data-ol-enabled="true"][data-ol-font="system"] [role="columnheader"] *,
+html[data-ol-enabled="true"][data-ol-font="system"] [data-ol-event-styled="true"],
+html[data-ol-enabled="true"][data-ol-font="system"] [data-ol-event-styled="true"] *,
+html[data-ol-enabled="true"][data-ol-font="system"] [data-ol-minical="true"] *,
+html[data-ol-enabled="true"][data-ol-font="system"] #ol-action-ribbon,
+html[data-ol-enabled="true"][data-ol-font="system"] #ol-action-ribbon * {
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif !important;
+}
+
+html[data-ol-enabled="true"] * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ol-scrollbar-thumb) transparent;
+}
+
+/* Hide transient native dropdown menus during invisible programmatic click */
+html[data-ol-enabled="true"][data-ol-switching="true"] [role="menu"] {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ---------- Top Header (Banner) ---------- */
+html[data-ol-enabled="true"] header[role="banner"] {
+  background-color: var(--ol-bg-sidebar) !important;
+  border-bottom: 1px solid var(--ol-border) !important;
+  box-shadow: none !important;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+/* Compact Top Header Bar (only style the real main bar, never inflate 0px helper divs!) */
+html[data-ol-enabled="true"][data-ol-compact-header="true"] [data-ol-header-wrap="true"] {
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+html[data-ol-enabled="true"][data-ol-compact-header="true"] header[role="banner"] {
+  height: auto !important;
+  min-height: 48px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+html[data-ol-enabled="true"][data-ol-compact-header="true"] header[role="banner"] > div[data-ol-header-bar="true"] {
+  height: 52px !important;
+  min-height: 52px !important;
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-ol-enabled="true"] header[role="banner"] > div:empty,
+html[data-ol-enabled="true"] header[role="banner"] > div[data-ol-header-ghost="true"] {
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Accent Color Header Bar */
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] {
+  --gm3-sys-color-secondary-container: rgba(255, 255, 255, 0.22) !important;
+  --gm3-sys-color-on-secondary-container: var(--ol-on-header) !important;
+  --gm3-sys-color-surface-container-high: rgba(255, 255, 255, 0.18) !important;
+  --gm3-sys-color-surface-container-highest: rgba(255, 255, 255, 0.24) !important;
+  --gm3-sys-color-on-surface: var(--ol-on-header) !important;
+  --gm3-sys-color-on-surface-variant: var(--ol-on-header) !important;
+  --on-surface: var(--ol-on-header) !important;
+  --on-surface-variant: var(--ol-on-header) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"],
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] > div[data-ol-header-bar="true"] {
+  background-color: var(--ol-header-bg) !important;
+  border-bottom-color: rgba(0, 0, 0, 0.14) !important;
+  color: var(--ol-on-header) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] [role="menu"],
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] [role="listbox"],
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] [role="dialog"] {
+  --gm3-sys-color-on-surface: var(--ol-text-primary) !important;
+  --gm3-sys-color-on-surface-variant: var(--ol-text-secondary) !important;
+  --on-surface: var(--ol-text-primary) !important;
+  --on-surface-variant: var(--ol-text-secondary) !important;
+  color: var(--ol-text-primary) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] h1,
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] h2,
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] [role="heading"],
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] span,
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] a,
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] [role="button"],
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] button {
+  color: var(--ol-on-header) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] svg {
+  fill: var(--ol-on-header) !important;
+  color: var(--ol-on-header) !important;
+}
+
+/* Never highlight the left Hamburger button white and never draw a stray border on it */
+html[data-ol-enabled="true"] header[role="banner"] [data-ol-role="hamburger-btn"],
+html[data-ol-enabled="true"] header[role="banner"] [data-ol-role="hamburger-btn"] > *,
+html[data-ol-enabled="true"] header[role="banner"] [data-ol-role="hamburger-btn"]::before,
+html[data-ol-enabled="true"] header[role="banner"] [data-ol-role="hamburger-btn"]::after,
+html[data-ol-enabled="true"] header[role="banner"] [aria-label="Hauptmenü"],
+html[data-ol-enabled="true"] header[role="banner"] [aria-label="Hauptleiste"],
+html[data-ol-enabled="true"] header[role="banner"] [aria-label="Main drawer"],
+html[data-ol-enabled="true"] header[role="banner"] [aria-label="Hauptmenü"] > *,
+html[data-ol-enabled="true"] header[role="banner"] [aria-label="Hauptleiste"] > *,
+html[data-ol-enabled="true"] header[role="banner"] [aria-label="Main drawer"] > * {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] [data-ol-role="hamburger-btn"]:hover,
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] [aria-label="Hauptmenü"]:hover,
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] [aria-label="Hauptleiste"]:hover,
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] [aria-label="Main drawer"]:hover {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-header="neutral"] header[role="banner"] [data-ol-role="hamburger-btn"]:hover,
+html[data-ol-enabled="true"][data-ol-header="neutral"] header[role="banner"] [aria-label="Hauptmenü"]:hover,
+html[data-ol-enabled="true"][data-ol-header="neutral"] header[role="banner"] [aria-label="Hauptleiste"]:hover,
+html[data-ol-enabled="true"][data-ol-header="neutral"] header[role="banner"] [aria-label="Main drawer"]:hover {
+  background-color: var(--ol-bg-hover) !important;
+}
+
+/* Calendar/Tasks segmented switcher on blue header */
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] [role="radio"],
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] [role="tab"] {
+  background-color: transparent !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] [role="radio"][aria-checked="true"],
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] [role="tab"][aria-selected="true"] {
+  background-color: rgba(255, 255, 255, 0.24) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] [role="radio"] svg,
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] [role="tab"] svg {
+  fill: var(--ol-on-header) !important;
+  color: var(--ol-on-header) !important;
+}
+
+/* Week number pill ("KW 49") on blue header */
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] [data-ol-role="kw-badge"] {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  color: var(--ol-on-header) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: var(--ol-radius) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] img {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.22));
+}
+
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] button,
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] [role="button"] {
+  border-color: rgba(255, 255, 255, 0.32) !important;
+  border-radius: var(--ol-radius) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] button:hover,
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] [role="button"]:hover {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] form,
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] [role="search"] {
+  background-color: rgba(255, 255, 255, 0.18) !important;
+  border-radius: var(--ol-radius) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] form input,
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] [role="search"] input {
+  color: var(--ol-on-header) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] form input::placeholder,
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] [role="search"] input::placeholder {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+
+/* Fluent Neutral Header */
+html[data-ol-enabled="true"][data-ol-header="neutral"] header[role="banner"],
+html[data-ol-enabled="true"][data-ol-header="neutral"] header[role="banner"] > div[data-ol-header-bar="true"] {
+  background-color: var(--ol-bg-sidebar) !important;
+  color: var(--ol-text-primary) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-header="neutral"] header[role="banner"] button,
+html[data-ol-enabled="true"][data-ol-header="neutral"] header[role="banner"] [role="button"],
+html[data-ol-enabled="true"][data-ol-header="neutral"] header[role="banner"] [role="radio"],
+html[data-ol-enabled="true"][data-ol-header="neutral"] header[role="banner"] [role="tab"] {
+  border-radius: var(--ol-radius) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] [role="radio"],
+html[data-ol-enabled="true"][data-ol-header="accent-bar"] header[role="banner"] [role="tab"] {
+  border-radius: var(--ol-radius) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-header="neutral"] header[role="banner"] form,
+html[data-ol-enabled="true"][data-ol-header="neutral"] header[role="banner"] [role="search"] {
+  background-color: var(--ol-bg-input) !important;
+  border: 1px solid var(--ol-border) !important;
+  border-radius: var(--ol-radius) !important;
+}
+
+/* ---------- Top Action Ribbon (Direct Buttons Bar) ---------- */
+#ol-action-ribbon {
+  display: none;
+}
+
+html[data-ol-enabled="true"][data-ol-ribbon="true"] #ol-action-ribbon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  height: 38px;
+  min-height: 38px;
+  background-color: var(--ol-bg-ribbon);
+  border-bottom: 1px solid var(--ol-border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  z-index: 990;
+  flex-shrink: 0;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.ol-ribbon-group {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.ol-ribbon-spacer {
+  flex: 1;
+}
+
+.ol-ribbon-divider {
+  width: 1px;
+  height: 20px;
+  background-color: var(--ol-border);
+  margin: 0 5px;
+}
+
+.ol-ribbon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: var(--ol-radius);
+  background: transparent;
+  color: var(--ol-text-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 110ms ease, border-color 110ms ease, color 110ms ease, box-shadow 110ms ease;
+}
+
+.ol-ribbon-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+}
+
+.ol-ribbon-btn:hover {
+  background-color: var(--ol-bg-hover);
+}
+
+.ol-ribbon-btn:active {
+  background-color: var(--ol-bg-active);
+}
+
+.ol-ribbon-btn.ol-active {
+  background-color: var(--ol-accent-soft);
+  color: var(--ol-accent);
+  border-color: rgba(var(--ol-accent-rgb), 0.34);
+  font-weight: 600;
+}
+
+.ol-ribbon-btn.ol-primary {
+  background-color: var(--ol-accent);
+  color: var(--ol-on-accent);
+  border-color: transparent;
+  font-weight: 600;
+  padding: 0 12px;
+  box-shadow: var(--ol-shadow-sm);
+}
+
+.ol-ribbon-btn.ol-primary:hover {
+  background-color: var(--ol-accent-hover);
+  box-shadow: var(--ol-shadow-md);
+}
+
+.ol-ribbon-btn.ol-primary:active {
+  background-color: var(--ol-accent-active);
+}
+
+.ol-ribbon-btn.ol-subtle {
+  color: var(--ol-text-secondary);
+  font-size: 12px;
+}
+
+.ol-ribbon-btn.ol-subtle:hover {
+  color: var(--ol-text-primary);
+}
+
+/* Collapse redundant "+ Eintragen" FAB slot completely when Ribbon is active
+   so the mini-calendar sits flush at the top of the left sidebar! */
+html[data-ol-enabled="true"][data-ol-ribbon="true"] [data-ol-create-button="true"] {
+  position: fixed !important;
+  left: -9999px !important;
+  top: -9999px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html[data-ol-enabled="true"][data-ol-ribbon="true"] [data-ol-create-wrap="true"] {
+  position: fixed !important;
+  left: -9999px !important;
+  top: -9999px !important;
+  height: 0 !important;
+  width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+html[data-ol-enabled="true"][data-ol-ribbon="true"] [data-ol-sidebar-top="true"] {
+  padding-top: 8px !important;
+  margin-top: 0 !important;
+}
+
+/* When Ribbon is OFF, style Google's native "+ Create" as Primary Accent Button */
+html[data-ol-enabled="true"][data-ol-ribbon="false"][data-ol-create-btn="true"] [data-ol-create-button="true"] {
+  background-color: var(--ol-accent) !important;
+  background-image: none !important;
+  color: var(--ol-on-accent) !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--ol-radius) !important;
+  box-shadow: var(--ol-shadow-sm) !important;
+  font-weight: 600 !important;
+}
+
+html[data-ol-enabled="true"][data-ol-ribbon="false"][data-ol-create-btn="true"] [data-ol-create-button="true"]:hover {
+  background-color: var(--ol-accent-hover) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-ribbon="false"][data-ol-create-btn="true"] [data-ol-create-button="true"] *,
+html[data-ol-enabled="true"][data-ol-ribbon="false"][data-ol-create-btn="true"] [data-ol-create-button="true"] span {
+  color: var(--ol-on-accent) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-ribbon="false"][data-ol-create-btn="true"] [data-ol-create-button="true"] svg,
+html[data-ol-enabled="true"][data-ol-ribbon="false"][data-ol-create-btn="true"] [data-ol-create-button="true"] svg path {
+  fill: var(--ol-on-accent) !important;
+}
+
+/* ---------- Left Navigation Sidebar & Mini-Calendar ---------- */
+html[data-ol-enabled="true"] [data-ol-sidebar="true"] {
+  background-color: var(--ol-bg-sidebar) !important;
+  border-right: 1px solid var(--ol-border) !important;
+}
+
+html[data-ol-enabled="true"] [data-ol-minical="true"] {
+  background-color: var(--ol-bg-surface) !important;
+  border: 1px solid var(--ol-border-subtle) !important;
+  border-radius: var(--ol-radius-lg) !important;
+  padding: 6px 4px !important;
+  margin-top: 0 !important;
+  margin-bottom: 8px !important;
+}
+
+html[data-ol-enabled="true"][data-ol-hide-minical="true"] [data-ol-minical="true"] {
+  display: none !important;
+}
+
+/* Mini-Calendar Selected Days Highlight Band */
+html[data-ol-enabled="true"][data-ol-minical-range="true"] [data-ol-mini-selected="true"] {
+  background-color: rgba(var(--ol-accent-rgb), 0.18) !important;
+  border-radius: 0 !important;
+  position: relative;
+}
+
+html[data-ol-enabled="true"][data-ol-theme="dark"][data-ol-minical-range="true"] [data-ol-mini-selected="true"] {
+  background-color: rgba(var(--ol-accent-rgb), 0.30) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-minical-range="true"] [data-ol-mini-selected="true"][data-ol-mini-cap="start"] {
+  border-top-left-radius: var(--ol-radius) !important;
+  border-bottom-left-radius: var(--ol-radius) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-minical-range="true"] [data-ol-mini-selected="true"][data-ol-mini-cap="end"] {
+  border-top-right-radius: var(--ol-radius) !important;
+  border-bottom-right-radius: var(--ol-radius) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-minical-range="true"] [data-ol-mini-selected="true"][data-ol-mini-cap="both"] {
+  border-radius: var(--ol-radius) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-minical-range="true"] [data-ol-mini-selected="true"]:not([data-ol-mini-today="true"]) button,
+html[data-ol-enabled="true"][data-ol-minical-range="true"] [data-ol-mini-selected="true"]:not([data-ol-mini-today="true"]) > div {
+  background-color: transparent !important;
+}
+
+html[data-ol-enabled="true"][data-ol-minical-range="true"] [data-ol-mini-selected="true"] span,
+html[data-ol-enabled="true"][data-ol-minical-range="true"] [data-ol-mini-selected="true"] button {
+  color: var(--ol-text-primary) !important;
+  font-weight: 600 !important;
+}
+
+/* Explicitly clicked/selected single day inside Mini-Calendar */
+html[data-ol-enabled="true"] [data-ol-mini-user-selected="true"] {
+  box-shadow: inset 0 0 0 2px var(--ol-accent) !important;
+  border-radius: var(--ol-radius) !important;
+}
+
+/* Today cell inside Mini-Calendar: Solid Accent Square */
+html[data-ol-enabled="true"][data-ol-minical-range="true"] [data-ol-mini-today="true"] button,
+html[data-ol-enabled="true"][data-ol-minical-range="true"] [data-ol-mini-today="true"][role="button"] {
+  background-color: var(--ol-accent) !important;
+  color: var(--ol-on-accent) !important;
+  border-radius: var(--ol-radius) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-minical-range="true"] [data-ol-mini-today="true"] button span,
+html[data-ol-enabled="true"][data-ol-minical-range="true"] [data-ol-mini-today="true"] span {
+  color: var(--ol-on-accent) !important;
+  font-weight: 700 !important;
+}
+
+/* ---------- Main Calendar Surface & Grid ---------- */
+html[data-ol-enabled="true"] [role="main"] {
+  background-color: var(--ol-bg-surface) !important;
+  border-radius: 0 !important;
+}
+
+/* Crisp Grid Lines (distinctly sharper borders when ON vs soft lines when OFF) */
+html[data-ol-enabled="true"][data-ol-crisp-grid="false"] {
+  --ol-border-grid: #EFECE9;
+}
+
+html[data-ol-enabled="true"][data-ol-theme="dark"][data-ol-crisp-grid="false"] {
+  --ol-border-grid: #252423;
+}
+
+html[data-ol-enabled="true"][data-ol-crisp-grid="true"] {
+  --ol-border-grid: #C4C2BF;
+}
+
+html[data-ol-enabled="true"][data-ol-theme="dark"][data-ol-crisp-grid="true"] {
+  --ol-border-grid: #4A4846;
+}
+
+html[data-ol-enabled="true"][data-ol-crisp-grid="true"] [role="grid"] [role="gridcell"],
+html[data-ol-enabled="true"][data-ol-crisp-grid="true"] [role="grid"] [role="columnheader"],
+html[data-ol-enabled="true"][data-ol-crisp-grid="true"] [data-ol-time-col="true"],
+html[data-ol-enabled="true"][data-ol-crisp-grid="true"] [data-ol-month-cell="true"],
+html[data-ol-enabled="true"][data-ol-crisp-grid="true"] [data-ol-gridlines="true"] > div,
+html[data-ol-enabled="true"][data-ol-crisp-grid="true"] [data-ol-gridlines="true"] > div::after {
+  border-color: var(--ol-border-grid) !important;
+}
+
+/* Today Highlight (Column, Header & Month Cell) */
+html[data-ol-enabled="true"][data-ol-highlight-today="true"] [data-ol-today="true"][data-ol-time-col="true"],
+html[data-ol-enabled="true"][data-ol-highlight-today="true"] [data-ol-today="true"][data-ol-month-cell="true"],
+html[data-ol-enabled="true"][data-ol-highlight-today="true"] [data-ol-today="true"][role="gridcell"] {
+  background-color: var(--ol-today-col-bg) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-highlight-today="true"] [data-ol-today="true"][role="columnheader"] {
+  background-color: var(--ol-accent-soft) !important;
+  border-bottom: 2px solid var(--ol-accent) !important;
+}
+
+/* Weekend Shading (Column, Header & Month Cell) */
+html[data-ol-enabled="true"][data-ol-shade-weekends="true"] [data-ol-weekend="true"][data-ol-time-col="true"],
+html[data-ol-enabled="true"][data-ol-shade-weekends="true"] [data-ol-weekend="true"][data-ol-month-cell="true"],
+html[data-ol-enabled="true"][data-ol-shade-weekends="true"] [data-ol-weekend="true"][role="gridcell"] {
+  background-color: var(--ol-weekend-bg) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-shade-weekends="true"] [data-ol-weekend="true"][role="columnheader"] {
+  background-color: var(--ol-weekend-bg) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-highlight-today="true"] [data-ol-today="true"][data-ol-weekend="true"][data-ol-time-col="true"],
+html[data-ol-enabled="true"][data-ol-highlight-today="true"] [data-ol-today="true"][data-ol-weekend="true"][data-ol-month-cell="true"],
+html[data-ol-enabled="true"][data-ol-highlight-today="true"] [data-ol-today="true"][data-ol-weekend="true"][role="gridcell"] {
+  background-color: var(--ol-today-col-bg) !important;
+}
+
+/* All-Day Event Transparent Day Tinting (takes priority over neutral/weekend background) */
+html[data-ol-enabled="true"][data-ol-allday-tint="true"] [data-ol-allday-tinted="true"][data-ol-time-col="true"],
+html[data-ol-enabled="true"][data-ol-allday-tint="true"] [data-ol-allday-tinted="true"][data-ol-month-cell="true"],
+html[data-ol-enabled="true"][data-ol-allday-tint="true"] [data-ol-allday-tinted="true"][role="gridcell"] {
+  background-color: var(--ol-allday-tint) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-allday-tint="true"] [data-ol-allday-tinted="true"][role="columnheader"] {
+  background-color: var(--ol-allday-tint) !important;
+  box-shadow: inset 0 2px 0 var(--ol-allday-bar) !important;
+}
+
+/* Working Hours Shading (composites cleanly over background-color including all-day tint!) */
+html[data-ol-enabled="true"][data-ol-working-hours="true"] [data-ol-time-col="true"] {
+  background-image: linear-gradient(
+    to bottom,
+    var(--ol-nonwork-bg) 0%,
+    var(--ol-nonwork-bg) var(--ol-work-start-pct),
+    transparent var(--ol-work-start-pct),
+    transparent var(--ol-work-end-pct),
+    var(--ol-nonwork-bg) var(--ol-work-end-pct),
+    var(--ol-nonwork-bg) 100%
+  ) !important;
+}
+
+/* ---------- User-Clicked Selected Day Highlight ---------- */
+html[data-ol-enabled="true"][data-ol-day-select="true"] [role="main"] [role="columnheader"][data-datekey] {
+  cursor: pointer;
+}
+
+html[data-ol-enabled="true"][data-ol-day-select="true"] [role="main"] [role="columnheader"][data-datekey]:hover {
+  background-color: rgba(var(--ol-accent-rgb), 0.09) !important;
+}
+
+/* Keep horizontal hour gridlines cleanly ABOVE column backgrounds, NEVER over event chips */
+html[data-ol-enabled="true"] [data-ol-gridlines="true"],
+html[data-ol-enabled="true"] [data-ol-gridlines="true"] > div,
+html[data-ol-enabled="true"] [data-ol-gridlines="true"] > div::after {
+  z-index: 1 !important;
+}
+
+html[data-ol-enabled="true"][data-ol-day-select="true"] [data-ol-user-selected="true"][data-ol-month-cell="true"],
+html[data-ol-enabled="true"][data-ol-day-select="true"] [data-ol-user-selected="true"][role="gridcell"]:not([data-ol-time-col="true"]) {
+  box-shadow: inset 0 0 0 2px var(--ol-accent), inset 0 4px 0 0 var(--ol-accent) !important;
+  background-color: rgba(var(--ol-accent-rgb), 0.11) !important;
+  position: relative;
+  z-index: 2;
+}
+
+html[data-ol-enabled="true"][data-ol-day-select="true"] [data-ol-user-selected="true"][role="columnheader"] {
+  background-color: rgba(var(--ol-accent-rgb), 0.14) !important;
+  box-shadow: inset 2px 0 0 var(--ol-accent), inset -2px 0 0 var(--ol-accent), inset 0 3px 0 0 var(--ol-accent) !important;
+}
+
+#ol-selected-day-bridge {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+  z-index: 15;
+  box-sizing: border-box;
+  background-color: rgba(var(--ol-accent-rgb), 0.08);
+  box-shadow: inset 2px 0 0 var(--ol-accent), inset -2px 0 0 var(--ol-accent);
+}
+
+html[data-ol-enabled="true"][data-ol-day-select="true"] #ol-selected-day-bridge.ol-visible {
+  display: block;
+}
+
+html[data-ol-enabled="true"][data-ol-day-select="true"] [data-ol-user-selected="true"][data-ol-time-col="true"] {
+  box-shadow: inset 2px 0 0 var(--ol-accent), inset -2px 0 0 var(--ol-accent) !important;
+  background-color: rgba(var(--ol-accent-rgb), 0.08) !important;
+}
+
+/* ---------- Marked Time-Slot Selection Block (Select before Create) ---------- */
+#ol-slot-selection {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  z-index: 4;
+  pointer-events: none;
+  box-sizing: border-box;
+  background-color: rgba(var(--ol-accent-rgb), 0.22);
+  border: 2px solid var(--ol-accent);
+  border-radius: var(--ol-radius);
+  box-shadow: 0 2px 8px rgba(var(--ol-accent-rgb), 0.22);
+  display: flex;
+  align-items: flex-start;
+  padding: 2px 6px;
+  overflow: hidden;
+}
+
+html[data-ol-enabled="true"][data-ol-theme="dark"] #ol-slot-selection {
+  background-color: rgba(var(--ol-accent-rgb), 0.32);
+}
+
+#ol-slot-selection .ol-slot-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ol-on-accent);
+  background-color: var(--ol-accent);
+  padding: 1px 6px;
+  border-radius: 3px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+/* ---------- Custom "Now" Time Indicator (only when enabled) ---------- */
+html[data-ol-enabled="true"][data-ol-now-prominent="true"],
+html[data-ol-enabled="true"][data-ol-now-prominent="true"] body {
+  --now: var(--ol-now-color) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-now-prominent="true"] [data-ol-now-line="true"] {
+  border-top-color: var(--ol-now-color) !important;
+  border-top-width: var(--ol-now-thickness, 2px) !important;
+  background-color: var(--ol-now-color) !important;
+  height: var(--ol-now-thickness, 2px) !important;
+  box-shadow: 0 0 6px color-mix(in srgb, var(--ol-now-color) 45%, transparent) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-now-prominent="true"] [data-ol-now-line="true"]::before,
+html[data-ol-enabled="true"][data-ol-now-prominent="true"] [data-ol-now-line="true"]::after {
+  background-color: var(--ol-now-color) !important;
+  border-color: var(--ol-now-color) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-now-prominent="true"] [data-ol-now-dot="true"] {
+  background-color: var(--ol-now-color) !important;
+  border-color: var(--ol-now-color) !important;
+  width: var(--ol-now-dot-size, 12px) !important;
+  height: var(--ol-now-dot-size, 12px) !important;
+}
+
+/* ---------- Styled Event Chips ---------- */
+html[data-ol-enabled="true"] [data-ol-event-styled="true"] {
+  box-sizing: border-box !important;
+  background-color: var(--ol-ev-bg) !important;
+  border: none !important;
+  border-left: var(--ol-event-bar-w) solid var(--ol-ev-bar) !important;
+  border-radius: var(--ol-radius) !important;
+  color: var(--ol-ev-text) !important;
+  font-size: var(--ol-event-font-size) !important;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+  transition: background-color 110ms ease, box-shadow 130ms ease !important;
+  overflow: hidden !important;
+}
+
+/* Compact Month-view event chips (scales smoothly with Event Font Size & prevents overlap) */
+html[data-ol-enabled="true"] [data-ol-event-styled="true"][data-ol-month-event="true"] {
+  height: calc(var(--ol-event-font-size) + 7px) !important;
+  min-height: 18px !important;
+  max-height: 24px !important;
+  padding: 0 5px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  line-height: calc(var(--ol-event-font-size) + 5px) !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+html[data-ol-enabled="true"] [data-ol-event-styled="true"][data-ol-month-event="true"] > div,
+html[data-ol-enabled="true"] [data-ol-event-styled="true"][data-ol-month-event="true"] span {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  line-height: calc(var(--ol-event-font-size) + 5px) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+html[data-ol-enabled="true"] [data-ol-event-styled="true"] [style*="background-color"] {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+html[data-ol-enabled="true"] [data-ol-event-styled="true"] [data-ol-event-dot="true"] {
+  display: none !important;
+}
+
+html[data-ol-enabled="true"][data-ol-theme="dark"] [data-ol-event-styled="true"] {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09) !important;
+}
+
+html[data-ol-enabled="true"] [data-ol-event-styled="true"] * {
+  color: var(--ol-ev-text) !important;
+  font-size: var(--ol-event-font-size) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-event-bold="true"] [data-ol-event-styled="true"] span:first-of-type,
+html[data-ol-enabled="true"][data-ol-event-bold="true"] [data-ol-event-styled="true"] > div > span:first-child {
+  font-weight: 700 !important;
+}
+
+html[data-ol-enabled="true"][data-ol-event-bold="false"] [data-ol-event-styled="true"],
+html[data-ol-enabled="true"][data-ol-event-bold="false"] [data-ol-event-styled="true"] * {
+  font-weight: 400 !important;
+}
+
+html[data-ol-enabled="true"][data-ol-event-hover="true"] [data-ol-event-styled="true"]:hover {
+  background-color: var(--ol-ev-bg-hover) !important;
+  box-shadow: var(--ol-shadow-md), inset 0 0 0 1px var(--ol-ev-bar) !important;
+  z-index: 40 !important;
+}
+
+html[data-ol-enabled="true"][data-ol-dim-past="true"] [data-ol-event-styled="true"][data-ol-past="true"] {
+  opacity: 0.58 !important;
+}
+
+html[data-ol-enabled="true"][data-ol-dim-past="true"] [data-ol-event-styled="true"][data-ol-past="true"]:hover {
+  opacity: 0.96 !important;
+}
+
+/* UI Density: Compact vs Standard vs Comfortable across Ribbon, Events & Mini-Calendar */
+html[data-ol-enabled="true"][data-ol-density="compact"][data-ol-ribbon="true"] #ol-action-ribbon {
+  height: 32px;
+  min-height: 32px;
+  padding: 2px 10px;
+  gap: 4px;
+}
+
+html[data-ol-enabled="true"][data-ol-density="compact"] .ol-ribbon-btn {
+  height: 24px;
+  padding: 0 7px;
+  font-size: 12px;
+}
+
+html[data-ol-enabled="true"][data-ol-density="compact"] [data-ol-event-styled="true"]:not([data-ol-month-event="true"]) {
+  line-height: 1.15 !important;
+  padding-top: 1px !important;
+  padding-bottom: 1px !important;
+}
+
+html[data-ol-enabled="true"][data-ol-density="compact"] [data-ol-minical="true"] {
+  padding: 3px 2px !important;
+}
+
+html[data-ol-enabled="true"][data-ol-density="comfortable"][data-ol-ribbon="true"] #ol-action-ribbon {
+  height: 44px;
+  min-height: 44px;
+  padding: 6px 16px;
+  gap: 8px;
+}
+
+html[data-ol-enabled="true"][data-ol-density="comfortable"] .ol-ribbon-btn {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+html[data-ol-enabled="true"][data-ol-density="comfortable"] [data-ol-event-styled="true"]:not([data-ol-month-event="true"]) {
+  line-height: 1.44 !important;
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+
+html[data-ol-enabled="true"][data-ol-density="comfortable"] [data-ol-minical="true"] {
+  padding: 10px 8px !important;
+}
+
+/* ---------- Dialogs, Popovers & Menus (Fluent 2 Elevation) ---------- */
+html[data-ol-enabled="true"] [role="dialog"],
+html[data-ol-enabled="true"] [role="menu"],
+html[data-ol-enabled="true"] [role="listbox"] {
+  background-color: var(--ol-bg-elevated) !important;
+  color: var(--ol-text-primary) !important;
+  border: 1px solid var(--ol-border) !important;
+  border-radius: var(--ol-radius-lg) !important;
+  box-shadow: var(--ol-shadow-lg) !important;
+}
+
+html[data-ol-enabled="true"] [role="menuitem"]:hover,
+html[data-ol-enabled="true"] [role="option"]:hover {
+  background-color: var(--ol-bg-hover) !important;
+  border-radius: var(--ol-radius) !important;
+}
+
+/* ---------- Injected "Add-on-Einstellungen" Item in Gear Menu (Always active!) ---------- */
+.ol-gear-divider {
+  height: 1px;
+  background-color: var(--ol-border, #E1DFDD);
+  margin: 4px 0;
+}
+
+.ol-gear-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  cursor: pointer;
+  color: var(--ol-accent, #0F6CBD) !important;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  user-select: none;
+  transition: background-color 110ms ease;
+}
+
+.ol-gear-item:hover,
+.ol-gear-item:focus {
+  background-color: var(--ol-accent-soft, #EBF3FC) !important;
+  outline: none;
+}
+
+.ol-gear-item img {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* ---------- Slide-Over Add-on Settings Drawer (Always works even when paused!) ---------- */
+#ol-settings-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.34);
+  z-index: 99998;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+#ol-settings-backdrop.ol-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#ol-settings-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 400px;
+  max-width: 95vw;
+  background: var(--ol-bg-surface, #FFFFFF);
+  border-left: 1px solid var(--ol-border, #E1DFDD);
+  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.24);
+  z-index: 99999;
+  transform: translateX(102%);
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+#ol-settings-drawer.ol-open {
+  transform: translateX(0);
+}
+
+#ol-settings-drawer iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  flex: 1;
+}
+
+/* ---------- Optional Layout Cleanup Toggles ---------- */
+html[data-ol-enabled="true"][data-ol-hide-upgrade="true"] [data-ol-role="upgrade-btn"] {
+  display: none !important;
+}
+
+/* ONLY hide the right-side Workspace panel (NEVER [role="complementary"] on the left sidebar!) */
+html[data-ol-enabled="true"][data-ol-hide-right="true"] [data-ol-role="right-panel"] {
+  display: none !important;
+}
+
+html[data-ol-enabled="true"][data-ol-hide-apps="true"] [data-ol-role="google-apps"] {
+  display: none !important;
+}
+
+html[data-ol-enabled="true"][data-ol-hide-help="true"] [data-ol-role="help-btn"] {
+  display: none !important;
+}
+
+html[data-ol-enabled="true"][data-ol-hide-gemini="true"] [data-ol-role="gemini-btn"] {
+  display: none !important;
+}
+
+html[data-ol-enabled="true"][data-ol-hide-meet="true"] [data-ol-role="meet-people"] {
+  display: none !important;
+}
+
+/* ---------- Dark Mode Polish ---------- */
+html[data-ol-enabled="true"][data-ol-theme="dark"] input,
+html[data-ol-enabled="true"][data-ol-theme="dark"] textarea {
+  color: var(--ol-text-primary) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-theme="dark"] [role="grid"] {
+  background-color: var(--ol-bg-surface) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-theme="dark"] [role="columnheader"] {
+  color: var(--ol-text-primary) !important;
+}
+
+html[data-ol-enabled="true"][data-ol-theme="dark"] [role="dialog"] svg,
+html[data-ol-enabled="true"][data-ol-theme="dark"] [role="menu"] svg {
+  color: var(--ol-text-secondary);
+}
+
+/* ---------- Termin-Tags Picker Bar inside "+ Neuer Termin" / Event Edit Dialog ---------- */
+.ol-tag-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 6px 0 4px;
+  padding: 6px 8px;
+  border-radius: var(--ol-radius, 4px);
+  background: var(--ol-bg-sidebar, #F3F2F1);
+  border: 1px solid var(--ol-border, #E1DFDD);
+  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+
+.ol-tag-bar-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ol-tag-bar-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ol-text-secondary, #605E5C);
+  margin-right: 2px;
+}
+
+.ol-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--ol-border, #D1D1D1);
+  background: var(--ol-bg-surface, #FFFFFF);
+  color: var(--ol-text-primary, #242424);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 100ms ease, box-shadow 100ms ease, background-color 110ms ease;
+}
+
+.ol-tag-pill:hover {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.ol-tag-pill.ol-tag-active {
+  background: var(--tag-color, #0F6CBD);
+  border-color: var(--tag-color, #0F6CBD);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.ol-tag-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tag-color, #0F6CBD);
+  flex-shrink: 0;
+}
+
+.ol-tag-pill.ol-tag-active .ol-tag-dot {
+  background: #FFFFFF;
+}
+
+.ol-tag-add-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px dashed var(--ol-border, #BDBDBD);
+  background: transparent;
+  color: var(--ol-text-secondary, #605E5C);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ol-tag-add-btn:hover {
+  border-color: var(--ol-accent, #0F6CBD);
+  color: var(--ol-accent, #0F6CBD);
+}
+
+.ol-tag-inline-editor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px solid var(--ol-border, #E1DFDD);
+}
+
+.ol-tag-inline-editor input[type="text"] {
+  flex: 1;
+  min-width: 90px;
+  height: 26px;
+  padding: 0 8px;
+  font-size: 12px;
+  border: 1px solid var(--ol-border, #D1D1D1);
+  border-radius: 4px;
+  background: var(--ol-bg-surface, #FFFFFF);
+  color: var(--ol-text-primary, #242424);
+  outline: none;
+}
+
+.ol-tag-inline-editor input[type="color"] {
+  width: 28px;
+  height: 26px;
+  border: 1px solid var(--ol-border, #D1D1D1);
+  border-radius: 4px;
+  padding: 1px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ol-tag-inline-editor button {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 4px;
+  border: none;
+  background: var(--ol-accent, #0F6CBD);
+  color: var(--ol-on-accent, #FFFFFF);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ol-tag-inline-editor button:hover {
+  background: var(--ol-accent-hover, #115EA3);
+}
+
+/* Full-page /r/eventedit tag bar placement inside Termindetails card (zero overlap!) */
+.ol-tag-bar.ol-tag-bar-fullpage {
+  margin: 10px 16px 8px;
+  max-width: 560px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Hide ribbon Export button when disabled */
+html[data-ol-enabled="true"][data-ol-export="false"] #ol-btn-export {
+  display: none !important;
+}
+
+/* Either/Or: hide top-right Settings button in ribbon when moved into the Gear Menu */
+html[data-ol-enabled="true"][data-ol-gear-settings="true"] #ol-btn-settings {
+  display: none !important;
+}

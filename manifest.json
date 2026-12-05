@@ -1,0 +1,73 @@
+{
+  "manifest_version": 3,
+  "default_locale": "en",
+  "name": "__MSG_extName__",
+  "short_name": "Better GCal",
+  "version": "1.0.0",
+  "description": "__MSG_extDescription__",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "better-ui-gcal@troggi1",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "icons": {
+    "16": "icons/icon.svg",
+    "32": "icons/icon.svg",
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg",
+    "128": "icons/icon.svg"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "menus"
+  ],
+  "host_permissions": [
+    "https://calendar.google.com/*"
+  ],
+  "background": {
+    "scripts": [
+      "shared/defaults.js",
+      "background/background.js"
+    ]
+  },
+  "action": {
+    "default_title": "__MSG_settingsTitle__",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon.svg",
+      "32": "icons/icon.svg",
+      "48": "icons/icon.svg"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "popup/popup.html",
+        "icons/icon.svg"
+      ],
+      "matches": [
+        "https://calendar.google.com/*"
+      ]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://calendar.google.com/*"
+      ],
+      "css": [
+        "content/better-ui.css"
+      ],
+      "js": [
+        "shared/defaults.js",
+        "content/content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E88E5"/>
+      <stop offset="100%" stop-color="#0F6CBD"/>
+    </linearGradient>
+    <linearGradient id="topBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0A4F8F"/>
+      <stop offset="100%" stop-color="#0F6CBD"/>
+    </linearGradient>
+  </defs>
+  <!-- Base rounded calendar card -->
+  <rect x="8" y="12" width="112" height="104" rx="18" fill="#FFFFFF" stroke="#0F6CBD" stroke-width="4"/>
+  <!-- Top accent header bar -->
+  <path d="M10 30 C10 20 18 14 26 14 L102 14 C110 14 118 20 118 30 L118 44 L10 44 Z" fill="url(#topBar)"/>
+  <!-- Calendar rings -->
+  <rect x="34" y="6" width="10" height="22" rx="5" fill="#E3F2FD" stroke="#0A4F8F" stroke-width="2.5"/>
+  <rect x="84" y="6" width="10" height="22" rx="5" fill="#E3F2FD" stroke="#0A4F8F" stroke-width="2.5"/>
+  <!-- Calendar grid lines -->
+  <line x1="20" y1="66" x2="108" y2="66" stroke="#E6ECF2" stroke-width="2"/>
+  <line x1="20" y1="90" x2="108" y2="90" stroke="#E6ECF2" stroke-width="2"/>
+  <line x1="50" y1="46" x2="50" y2="108" stroke="#E6ECF2" stroke-width="2"/>
+  <line x1="80" y1="46" x2="80" y2="108" stroke="#E6ECF2" stroke-width="2"/>
+  <!-- Event chips with left accent bar -->
+  <rect x="22" y="50" width="25" height="13" rx="3" fill="#DEECF9"/>
+  <rect x="22" y="50" width="4" height="13" rx="1.5" fill="#0F6CBD"/>
+
+  <rect x="53" y="50" width="53" height="13" rx="3" fill="#E7F3E8"/>
+  <rect x="53" y="50" width="4" height="13" rx="1.5" fill="#107C10"/>
+
+  <rect x="53" y="70" width="24" height="16" rx="3" fill="#EDE7F6"/>
+  <rect x="53" y="70" width="4" height="16" rx="1.5" fill="#5B5FC7"/>
+
+  <rect x="83" y="70" width="23" height="34" rx="3" fill="#DEECF9"/>
+  <rect x="83" y="70" width="4" height="34" rx="1.5" fill="#0F6CBD"/>
+
+  <rect x="22" y="93" width="55" height="12" rx="3" fill="#FFF0E6"/>
+  <rect x="22" y="93" width="4" height="12" rx="1.5" fill="#D83B01"/>
+</svg>

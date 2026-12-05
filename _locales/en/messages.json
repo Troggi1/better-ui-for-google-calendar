@@ -1,0 +1,347 @@
+{
+  "extName": {
+    "message": "Better UI for Google Calendar",
+    "description": "Extension name shown in Firefox Add-ons Manager and AMO."
+  },
+  "extDescription": {
+    "message": "Modern, fully customizable UI for Google Calendar with top toolbar, day selection, event tags, Excel/CSV export, scroll lock, and quick-open toolbar mode.",
+    "description": "Short extension description for manifest and AMO."
+  },
+  "settingsTitle": {
+    "message": "Better UI - Settings",
+    "description": "Main title of the settings popup and drawer."
+  },
+  "settingsTitlePaused": {
+    "message": "Better UI - Settings (Paused)",
+    "description": "Gear menu item title when the extension is paused."
+  },
+  "brandSubtitle": {
+    "message": "Google Calendar",
+    "description": "Subtitle under the main settings title."
+  },
+  "masterSwitchTitle": {
+    "message": "Enable or disable Better UI",
+    "description": "Tooltip for the master on/off switch."
+  },
+  "closeLabel": {
+    "message": "Close",
+    "description": "Close button tooltip and aria-label."
+  },
+  "livePreviewAria": {
+    "message": "Live preview",
+    "description": "Aria-label for the live preview strip."
+  },
+  "previewCalendar": {
+    "message": "Calendar",
+    "description": "Title in the live mini-preview bar."
+  },
+  "previewNewEvent": {
+    "message": "+ New event",
+    "description": "Button label in the live mini-preview bar."
+  },
+  "previewToday": {
+    "message": "Today",
+    "description": "Today column header in the live mini-preview."
+  },
+  "previewEvent1": {
+    "message": "Team Sync",
+    "description": "First sample event in the live mini-preview."
+  },
+  "previewEvent2": {
+    "message": "Design Review",
+    "description": "Second sample event in the live mini-preview."
+  },
+  "previewSat": {
+    "message": "Sat",
+    "description": "Weekend column header in the live mini-preview."
+  },
+  "previewEvent3": {
+    "message": "Personal",
+    "description": "Third sample event in the live mini-preview."
+  },
+
+  "tabDesign": { "message": "Design" },
+  "tabEvents": { "message": "Events" },
+  "tabCalendar": { "message": "Calendar" },
+  "tabLayout": { "message": "Interface" },
+  "tabExtras": { "message": "Extras" },
+
+  "labelPresets": { "message": "Quick Presets" },
+  "presetClassicBlue": { "message": "Classic Blue" },
+  "presetModernLight": { "message": "Modern Light" },
+  "presetDarkPro": { "message": "Dark Pro" },
+  "presetMinimalFocus": { "message": "Minimal Focus" },
+
+  "labelTheme": { "message": "Color Theme" },
+  "themeLight": { "message": "Light" },
+  "themeDark": { "message": "Dark" },
+  "themeAuto": { "message": "System" },
+
+  "labelAccentColor": { "message": "Accent Color" },
+  "labelCustomColor": { "message": "Choose custom color" },
+  "accentDefaultBlue": { "message": "Default Blue" },
+  "accentClassicBlue": { "message": "Classic Blue" },
+  "accentIndigo": { "message": "Indigo" },
+  "accentEmerald": { "message": "Emerald" },
+  "accentTeal": { "message": "Teal" },
+  "accentCoral": { "message": "Coral" },
+  "accentCrimson": { "message": "Crimson" },
+  "accentSlate": { "message": "Slate" },
+
+  "labelHeaderStyle": { "message": "Header Style" },
+  "headerStyleAccent": { "message": "Accent Color" },
+  "headerStyleNeutral": { "message": "Neutral" },
+
+  "labelDensity": { "message": "UI Density" },
+  "densityCompact": { "message": "Compact" },
+  "densityStandard": { "message": "Standard" },
+  "densityComfortable": { "message": "Comfortable" },
+
+  "labelFontFamily": { "message": "Font Family" },
+  "fontSegoe": { "message": "Segoe UI (Fluent)" },
+  "fontSystem": { "message": "System Font (Modern)" },
+  "fontGoogle": { "message": "Google Sans (Keep default)" },
+
+  "labelBorderRadius": { "message": "Corner Radius" },
+
+  "labelEventStyle": { "message": "Event Style" },
+  "eventStyleSoft": { "message": "Soft + Bar" },
+  "eventStyleRich": { "message": "Rich" },
+  "eventStyleSolid": { "message": "Solid Fill" },
+
+  "optEnableEventTagsTitle": { "message": "Enable Event Tags" },
+  "optEnableEventTagsDesc": { "message": "Choose custom colored tags when creating or editing events" },
+  "labelCustomTags": { "message": "Custom Event Tags" },
+  "tagCountOne": {
+    "message": "$COUNT$ tag",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "tagCountOther": {
+    "message": "$COUNT$ tags",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "tagColorTitle": { "message": "Choose tag color" },
+  "tagChangeColorTitle": { "message": "Change tag color" },
+  "tagDeleteTitle": { "message": "Delete tag" },
+  "tagNamePlaceholder": { "message": "New tag name…" },
+  "btnAddTag": { "message": "+ Tag" },
+
+  "optTintAllDayTitle": { "message": "All-day events tint day" },
+  "optTintAllDayDesc": { "message": "Softly tints the entire day column in the all-day event's color" },
+  "labelAllDayTintStrength": { "message": "All-day tint opacity" },
+  "labelEventFontSize": { "message": "Event Font Size" },
+  "labelEventBarWidth": { "message": "Left Accent Bar Width" },
+
+  "optEventBoldTitle": { "message": "Bold Event Titles" },
+  "optEventBoldDesc": { "message": "Clearer readability at a glance" },
+  "optDimPastTitle": { "message": "Dim Past Events" },
+  "optDimPastDesc": { "message": "Subtly fades events on past days" },
+  "optEventHoverTitle": { "message": "Hover Shadow & Highlight" },
+  "optEventHoverDesc": { "message": "Events gently lift when hovering" },
+
+  "secInteraction": { "message": "Interaction" },
+  "optSelectBeforeCreateTitle": { "message": "Select first, then \"+ New event\"" },
+  "optSelectBeforeCreateDesc": { "message": "Clicking or dragging on the empty grid selects the time without opening a popup immediately" },
+  "optDaySelectionTitle": { "message": "Select days by clicking date" },
+  "optDaySelectionDesc": { "message": "Highlights the day and jumps straight to it when switching views" },
+  "optDisableMonthScrollTitle": { "message": "Disable month scroll switching" },
+  "optDisableMonthScrollDesc": { "message": "Prevents accidental month changes when scrolling with the mouse wheel" },
+
+  "secTimeGrid": { "message": "Time Grid & Orientation" },
+  "optWorkingHoursTitle": { "message": "Highlight Working Hours" },
+  "optWorkingHoursDesc": { "message": "Subtly shades hours outside your working schedule" },
+  "labelWorkStart": { "message": "Start" },
+  "labelWorkTo": { "message": "to" },
+  "labelWorkEnd": { "message": "End" },
+
+  "optHighlightTodayTitle": { "message": "Highlight Today Column" },
+  "optHighlightTodayDesc": { "message": "Subtly tinted column and accent header for today" },
+  "optShadeWeekendsTitle": { "message": "Shade Weekdays" },
+  "optShadeWeekendsDesc": { "message": "Visually highlight chosen weekdays (e.g. weekend)" },
+  "labelShadedDays": { "message": "Selected Weekdays" },
+  "dayShortMon": { "message": "Mon" },
+  "dayShortTue": { "message": "Tue" },
+  "dayShortWed": { "message": "Wed" },
+  "dayShortThu": { "message": "Thu" },
+  "dayShortFri": { "message": "Fri" },
+  "dayShortSat": { "message": "Sat" },
+  "dayShortSun": { "message": "Sun" },
+  "labelWeekendColorMode": { "message": "Shading Color" },
+  "weekendColorAuto": { "message": "Neutral" },
+  "weekendColorCustom": { "message": "Custom" },
+  "labelWeekendCustomColor": { "message": "Custom color" },
+  "labelWeekendStrength": { "message": "Shading Opacity" },
+
+  "optNowLineTitle": { "message": "Custom \"Now\" Time Line" },
+  "optNowLineDesc": { "message": "Customize color and thickness of the current-time line" },
+  "labelNowLineColor": { "message": "\"Now\" Line Color" },
+  "nowLineColorAccent": { "message": "Accent" },
+  "nowLineColorRed": { "message": "Signal Red" },
+  "nowLineColorCustom": { "message": "Custom" },
+  "labelNowLineCustomColor": { "message": "Custom line color" },
+  "labelNowLineThickness": { "message": "Line Thickness" },
+
+  "optCrispGridTitle": { "message": "Crisp Grid Lines" },
+  "optCrispGridDesc": { "message": "Clearer dividing lines between hours and days" },
+
+  "secBars": { "message": "Toolbar & Header" },
+  "optRibbonTitle": { "message": "Top Action Toolbar" },
+  "optRibbonDesc": { "message": "Quick buttons: + New event, Day, Week, Month, Year & Schedule" },
+  "optCreateBtnTitle": { "message": "Primary \"Create\" Button" },
+  "optCreateBtnDesc": { "message": "Bold accent button instead of Google's floating plus button" },
+  "optCompactHeaderTitle": { "message": "Compact Header" },
+  "optCompactHeaderDesc": { "message": "Slimmer top bar for more calendar space" },
+  "optMiniCalRangeTitle": { "message": "Highlight Visible Days in Mini-Calendar" },
+  "optMiniCalRangeDesc": { "message": "Highlights all currently visible days in the left mini-calendar" },
+  "optGearLinkTitle": { "message": "Move Settings to Gear Menu (⚙)" },
+  "optGearLinkDesc": { "message": "Moves \"Better UI - Settings\" from the top right toolbar into Google's gear menu" },
+
+  "secHideGoogle": { "message": "Hide Google Elements" },
+  "optHideUpgradeTitle": { "message": "Hide Upgrade Button" },
+  "optHideUpgradeDesc": { "message": "Removes the \"Upgrade\" promo button in the top header" },
+  "optHideRightPanelTitle": { "message": "Hide Right Side Panel" },
+  "optHideRightPanelDesc": { "message": "Hides Keep, Tasks & Contacts on the right edge" },
+  "optHideMeetPeopleTitle": { "message": "Hide \"Search for people\"" },
+  "optHideMeetPeopleDesc": { "message": "Removes the people search field from the left sidebar" },
+  "optHideHelpTitle": { "message": "Hide Help Icon (?)" },
+  "optHideHelpDesc": { "message": "Removes the support button in the top right" },
+  "optHideGeminiTitle": { "message": "Hide Gemini Button" },
+  "optHideGeminiDesc": { "message": "Removes the AI button in the top header" },
+  "optHideAppsTitle": { "message": "Hide Google Apps Menu" },
+  "optHideAppsDesc": { "message": "Removes the 9-dot app launcher in the top right" },
+  "optHideMiniCalTitle": { "message": "Hide Mini-Calendar" },
+  "optHideMiniCalDesc": { "message": "Gives more room for your calendar list on the left" },
+
+  "secExport": { "message": "Calendar Export (Excel & CSV)" },
+  "optEnableExportTitle": { "message": "Enable Export Tool" },
+  "optEnableExportDesc": { "message": "Shows the Export button in the toolbar and export actions" },
+  "labelVisibleEvents": { "message": "Visible Events" },
+  "eventCountOne": {
+    "message": "$COUNT$ event",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "eventCountOther": {
+    "message": "$COUNT$ events",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "exportHint": { "message": "Open the desired week or month in Google Calendar, then download the visible events as Excel/CSV or copy cells directly." },
+  "btnRefreshEvents": { "message": "↻ Refresh" },
+  "exportEmptyInitial": { "message": "Click \"Refresh\" to load visible events." },
+  "exportLoading": { "message": "Loading visible events…" },
+  "exportEmptyNone": { "message": "No visible events found. Open a week or month in Google Calendar and click Refresh." },
+  "exportUntitled": { "message": "(No title)" },
+  "exportAllDay": { "message": "All day" },
+  "btnDownloadExcel": { "message": "Download Excel (.xlsx)" },
+  "btnDownloadCsv": { "message": "Download CSV (.csv)" },
+  "btnCopyCells": { "message": "Copy Cells (Excel / Sheets)" },
+  "exportColTitle": { "message": "Title" },
+  "exportColStart": { "message": "Start" },
+  "exportColEnd": { "message": "End" },
+  "exportColLocation": { "message": "Location" },
+  "exportColDescription": { "message": "Description" },
+  "exportColOrganizer": { "message": "Organizer" },
+  "exportColGuests": { "message": "Guests" },
+  "exportSheetName": { "message": "Calendar Export" },
+
+  "secFirefoxToolbar": { "message": "Firefox Toolbar" },
+  "optPinnedModeTitle": { "message": "Pinned Google Calendar" },
+  "optPinnedModeDesc": { "message": "Clicking the Firefox toolbar icon opens a new Google Calendar tab directly" },
+  "optPinnedFocusTitle": { "message": "Focus existing calendar tab" },
+  "optPinnedFocusDesc": { "message": "Switches to an already open calendar tab (and pins it) instead of opening a new tab" },
+  "optLiveDateIconTitle": { "message": "Today's date on Firefox icon" },
+  "optLiveDateIconDesc": { "message": "Displays the current day number directly on the toolbar icon" },
+  "pinnedHintTitle": { "message": "Pin in Firefox:" },
+  "pinnedHintBody": { "message": "If the icon is not yet visible at the top right, click the Extensions button (🧩) → gear icon next to \"Better UI for Google Calendar\" → \"Pin to Toolbar\". Clicking it opens Google Calendar (right-click for Settings)." },
+
+  "secBackupAdvanced": { "message": "Backup & Advanced" },
+  "labelBackupSettings": { "message": "Backup Settings" },
+  "btnExportJson": { "message": "Export JSON" },
+  "btnImportJson": { "message": "Import JSON" },
+  "labelCustomCss": { "message": "Custom CSS (optional)" },
+  "btnApplyCss": { "message": "Apply" },
+  "customCssPlaceholder": { "message": "/* Custom CSS for calendar.google.com */" },
+  "btnResetAll": { "message": "Reset all settings" },
+
+  "secSupport": { "message": "Enjoying the new calendar? 😊" },
+  "supportDesc1": { "message": "Hello!" },
+  "supportDesc2": { "message": "Thanks for using my add-on! I hope you enjoy it. ❤️" },
+  "supportDesc3": { "message": "Would you like to support my work?" },
+  "supportDesc4": { "message": "A small tip is always greatly appreciated." },
+  "supportDesc5": { "message": "(No sign-up required!)" },
+  "supportDescEmail": { "message": "Have new ideas or suggestions? Feel free to write to me:" },
+  "supportSignoff1": { "message": "Best regards," },
+  "supportSignoff2": { "message": "Troggi" },
+  "btnDonateKofi": { "message": "💛 Support Troggi 💛" },
+
+  "footerDefaultStatus": { "message": "Changes apply live immediately" },
+  "btnOpenCalendar": { "message": "Open Calendar ↗" },
+
+  "statusSaved": { "message": "Saved" },
+  "statusEnabled": { "message": "Better UI enabled" },
+  "statusPaused": { "message": "Better UI paused" },
+  "statusAccentPrefix": {
+    "message": "Accent: $NAME$",
+    "placeholders": { "name": { "content": "$1" } }
+  },
+  "statusAccentUpdated": { "message": "Accent color updated" },
+  "statusNowLineColorUpdated": { "message": "Line color updated" },
+  "statusFontUpdated": { "message": "Font changed" },
+  "statusWorkingHoursUpdated": { "message": "Working hours updated" },
+  "statusPresetApplied": {
+    "message": "Preset \"$NAME$\" applied",
+    "placeholders": { "name": { "content": "$1" } }
+  },
+  "statusTagColorUpdated": { "message": "Tag color updated" },
+  "statusTagUpdated": { "message": "Tag updated" },
+  "statusTagDeleted": { "message": "Tag deleted" },
+  "statusTagAdded": {
+    "message": "Tag \"$NAME$\" added",
+    "placeholders": { "name": { "content": "$1" } }
+  },
+  "statusEventsLoadedOne": {
+    "message": "$COUNT$ event loaded",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "statusEventsLoadedOther": {
+    "message": "$COUNT$ events loaded",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "statusNoEventsToExport": { "message": "No events to export" },
+  "statusNoEventsToCopy": { "message": "No events to copy" },
+  "statusCsvDownloaded": { "message": "CSV downloaded" },
+  "statusExcelDownloaded": { "message": "Excel (.xlsx) downloaded" },
+  "statusCellsCopied": { "message": "Cells copied to clipboard!" },
+  "statusCopyFailed": { "message": "Copy failed" },
+  "statusCssApplied": { "message": "Custom CSS applied" },
+  "statusSettingsExported": { "message": "Settings exported" },
+  "statusSettingsImported": { "message": "Settings imported" },
+  "statusInvalidJson": { "message": "Invalid JSON file" },
+  "statusResetDone": { "message": "Reset to defaults" },
+
+  "ribbonAriaLabel": { "message": "Better UI Toolbar" },
+  "ribbonNewEvent": { "message": "New event" },
+  "ribbonDay": { "message": "Day" },
+  "ribbonWeek": { "message": "Week" },
+  "ribbonMonth": { "message": "Month" },
+  "ribbonYear": { "message": "Year" },
+  "ribbonAgenda": { "message": "Schedule" },
+  "ribbonExport": { "message": "Export" },
+
+  "tagBarLabel": { "message": "Tag:" },
+  "tagBarSave": { "message": "Save" },
+
+  "menuOpenSettings": { "message": "Open Better UI Settings" },
+  "menuExportEvents": { "message": "Export events (Excel / CSV)" },
+  "tooltipPinnedFocus": {
+    "message": "Google Calendar ($DATE$) – Click focuses calendar tab, right-click for Settings",
+    "placeholders": { "date": { "content": "$1" } }
+  },
+  "tooltipPinnedNewTab": {
+    "message": "Google Calendar ($DATE$) – Click opens new calendar tab, right-click for Settings",
+    "placeholders": { "date": { "content": "$1" } }
+  },
+  "tooltipDefault": {
+    "message": "Better UI - Settings ($DATE$)",
+    "placeholders": { "date": { "content": "$1" } }
+  }
+}

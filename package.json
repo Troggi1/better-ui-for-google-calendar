@@ -1,0 +1,27 @@
+{
+  "name": "better-ui-for-google-calendar",
+  "version": "1.0.0",
+  "description": "Modern, customizable Firefox add-on (Manifest V3) for Google Calendar.",
+  "license": "MIT",
+  "author": "Troggi <troggi.info@gmail.com>",
+  "homepage": "https://github.com/Troggi1/better-ui-for-google-calendar#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Troggi1/better-ui-for-google-calendar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Troggi1/better-ui-for-google-calendar/issues"
+  },
+  "scripts": {
+    "test": "node test/validate.js",
+    "lint": "npx web-ext lint --ignore-files README.md README.de.md CONTRIBUTING.md CHANGELOG.md LICENSE package.json test/"
+  },
+  "keywords": [
+    "firefox-addon",
+    "webextension",
+    "google-calendar",
+    "manifest-v3",
+    "calendar",
+    "ui"
+  ]
+}

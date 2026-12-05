@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="settingsTitle">Better UI - Settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Top Header -->
+    <header class="top-header" id="topHeader">
+      <div class="brand">
+        <img src="../icons/icon.svg" alt="" class="brand-icon">
+        <div class="brand-text">
+          <h1 data-i18n="settingsTitle">Better UI - Settings</h1>
+          <span data-i18n="brandSubtitle">Google Calendar</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <label class="master-switch" data-i18n-title="masterSwitchTitle" title="Enable or disable Better UI">
+          <input type="checkbox" id="enabled">
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+        </label>
+        <button type="button" class="btn-close-drawer" id="closeDrawerBtn" data-i18n-title="closeLabel" data-i18n-aria="closeLabel" title="Close" aria-label="Close">✕</button>
+      </div>
+    </header>
+
+    <!-- Live Mini-Preview (automatically shown on Design & Events tabs) -->
+    <section class="preview-strip" id="previewStrip" data-i18n-aria="livePreviewAria" aria-label="Live preview">
+      <div class="preview-window" id="previewWindow">
+        <div class="preview-bar" id="previewBar">
+          <span class="preview-bar-title" data-i18n="previewCalendar">Calendar</span>
+          <span class="preview-bar-pill" data-i18n="previewNewEvent">+ New event</span>
+        </div>
+        <div class="preview-grid" id="previewGrid">
+          <div class="preview-col preview-today">
+            <div class="preview-day-label" data-i18n="previewToday">Today</div>
+            <div class="preview-event" id="previewEvent1">
+              <span class="preview-ev-title" data-i18n="previewEvent1">Team Sync</span>
+              <span class="preview-ev-time">10:00</span>
+            </div>
+            <div class="preview-event" id="previewEvent2">
+              <span class="preview-ev-title" data-i18n="previewEvent2">Design Review</span>
+              <span class="preview-ev-time">14:30</span>
+            </div>
+          </div>
+          <div class="preview-col preview-weekend">
+            <div class="preview-day-label" data-i18n="previewSat">Sat</div>
+            <div class="preview-event preview-past" id="previewEvent3">
+              <span class="preview-ev-title" data-i18n="previewEvent3">Personal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Navigation Tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="design" role="tab" aria-selected="true" data-i18n="tabDesign">Design</button>
+      <button class="tab" data-tab="events" role="tab" aria-selected="false" data-i18n="tabEvents">Events</button>
+      <button class="tab" data-tab="calendar" role="tab" aria-selected="false" data-i18n="tabCalendar">Calendar</button>
+      <button class="tab" data-tab="layout" role="tab" aria-selected="false" data-i18n="tabLayout">Interface</button>
+      <button class="tab" data-tab="extras" role="tab" aria-selected="false" data-i18n="tabExtras">Extras</button>
+    </nav>
+
+    <!-- Settings Content -->
+    <main class="content" id="settingsContent">
+
+      <!-- ================================================================
+           TAB 1: DESIGN (Important -> Less Important)
+           ================================================================ -->
+      <section class="tab-panel active" data-panel="design">
+        <div class="group">
+          <label class="group-label" data-i18n="labelPresets">Quick Presets</label>
+          <div class="preset-grid" id="presetGrid">
+            <button type="button" class="preset-card" data-preset="classic-blue">
+              <span class="preset-dot" style="background:#0078D4"></span>
+              <span data-i18n="presetClassicBlue">Classic Blue</span>
+            </button>
+            <button type="button" class="preset-card" data-preset="modern-light">
+              <span class="preset-dot" style="background:#0F6CBD"></span>
+              <span data-i18n="presetModernLight">Modern Light</span>
+            </button>
+            <button type="button" class="preset-card" data-preset="dark-pro">
+              <span class="preset-dot" style="background:#1F1F1F;border:2px solid #479EF5"></span>
+              <span data-i18n="presetDarkPro">Dark Pro</span>
+            </button>
+            <button type="button" class="preset-card" data-preset="minimal-focus">
+              <span class="preset-dot" style="background:#107C10"></span>
+              <span data-i18n="presetMinimalFocus">Minimal Focus</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="group">
+          <label class="group-label" data-i18n="labelTheme">Color Theme</label>
+          <div class="segmented" data-setting="theme">
+            <button type="button" data-value="light" data-i18n="themeLight">Light</button>
+            <button type="button" data-value="dark" data-i18n="themeDark">Dark</button>
+            <button type="button" data-value="auto" data-i18n="themeAuto">System</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="row-between">
+            <label class="group-label" for="accentColorPicker" data-i18n="labelAccentColor">Accent Color</label>
+            <span class="value-badge" id="accentHexLabel">#0F6CBD</span>
+          </div>
+          <div class="swatch-row" id="accentSwatches"></div>
+          <div class="custom-color-row">
+            <span data-i18n="labelCustomColor">Choose custom color</span>
+            <input type="color" id="accentColorPicker" value="#0F6CBD">
+          </div>
+        </div>
+
+        <div class="group">
+          <label class="group-label" data-i18n="labelHeaderStyle">Header Style</label>
+          <div class="segmented" data-setting="headerStyle">
+            <button type="button" data-value="accent-bar" data-i18n="headerStyleAccent">Accent Color</button>
+            <button type="button" data-value="neutral" data-i18n="headerStyleNeutral">Neutral</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <label class="group-label" data-i18n="labelDensity">UI Density</label>
+          <div class="segmented" data-setting="density">
+            <button type="button" data-value="compact" data-i18n="densityCompact">Compact</button>
+            <button type="button" data-value="standard" data-i18n="densityStandard">Standard</button>
+            <button type="button" data-value="comfortable" data-i18n="densityComfortable">Comfortable</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <label class="group-label" for="fontFamily" data-i18n="labelFontFamily">Font Family</label>
+          <select id="fontFamily" class="fluent-select">
+            <option value="segoe" data-i18n="fontSegoe">Segoe UI (Fluent)</option>
+            <option value="system" data-i18n="fontSystem">System Font (Modern)</option>
+            <option value="google" data-i18n="fontGoogle">Google Sans (Keep default)</option>
+          </select>
+        </div>
+
+        <div class="group">
+          <div class="row-between">
+            <label class="group-label" for="borderRadius" data-i18n="labelBorderRadius">Corner Radius</label>
+            <span class="value-badge" id="borderRadiusValue">4 px</span>
+          </div>
+          <input type="range" id="borderRadius" min="0" max="12" step="1" class="fluent-range">
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 2: EVENTS (Important -> Less Important)
+           ================================================================ -->
+      <section class="tab-panel" data-panel="events">
+        <div class="group">
+          <label class="group-label" data-i18n="labelEventStyle">Event Style</label>
+          <div class="segmented" data-setting="eventStyle">
+            <button type="button" data-value="soft-bar" data-i18n="eventStyleSoft">Soft + Bar</button>
+            <button type="button" data-value="rich-bar" data-i18n="eventStyleRich">Rich</button>
+            <button type="button" data-value="solid" data-i18n="eventStyleSolid">Solid Fill</button>
+          </div>
+        </div>
+
+        <div class="toggle-list">
+          <label class="toggle-item">
+            <div class="toggle-info">
+              <strong data-i18n="optEnableEventTagsTitle">Enable Event Tags</strong>
+              <span data-i18n="optEnableEventTagsDesc">Choose custom colored tags when creating or editing events</span>
+            </div>
+            <input type="checkbox" id="enableEventTags" class="fluent-toggle">
+          </label>
+        </div>
+
+        <div class="group sub-group" id="eventTagsManagerGroup" data-depends-on="enableEventTags">
+          <div class="row-between">
+            <label class="group-label" data-i18n="labelCustomTags">Custom Event Tags</label>
+            <span class="value-badge" id="eventTagsCount"></span>
+          </div>
+          <div class="tag-manager-list" id="tagManagerList"></div>
+          <div class="tag-add-row">
+            <input type="color" id="newTagColor" value="#0F6CBD" data-i18n-title="tagColorTitle" title="Choose tag color">
+            <input type="text" id="newTagName" class="fluent-input" data-i18n-placeholder="tagNamePlaceholder" placeholder="New tag name…" maxlength="28">
+            <button type="button" class="btn-primary-sm" id="addTagBtn" data-i18n="btnAddTag">+ Tag</button>
+          </div>
+        </div>
+
+        <div class="toggle-list">
+          <label class="toggle-item">
+            <div class="toggle-info">
+              <strong data-i18n="optTintAllDayTitle">All-day events tint day</strong>
+              <span data-i18n="optTintAllDayDesc">Softly tints the entire day column in the all-day event's color</span>
+            </div>
+            <input type="checkbox" id="tintAllDayColumns" class="fluent-toggle">
+          </label>
+        </div>
+
+        <div class="group sub-group" id="allDayTintGroup" data-depends-on="tintAllDayColumns">
+          <div class="row-between">
+            <label class="group-label" for="allDayTintStrength" data-i18n="labelAllDayTintStrength">All-day tint opacity</label>
+            <span class="value-badge" id="allDayTintStrengthValue">11 %</span>
+          </div>
+          <input type="range" id="allDayTintStrength" min="4" max="24" step="1" class="fluent-range">
+        </div>
+
+        <div class="group">
+          <div class="row-between">
+            <label class="group-label" for="eventFontSize" data-i18n="labelEventFontSize">Event Font Size</label>
+            <span class="value-badge" id="eventFontSizeValue">12 px</span>
+          </div>
+          <input type="range" id="eventFontSize" min="10" max="15" step="1" class="fluent-range">
+        </div>
+
+        <div class="group">
+          <div class="row-between">
+            <label class="group-label" for="eventBarWidth" data-i18n="labelEventBarWidth">Left Accent Bar Width</label>
+            <span class="value-badge" id="eventBarWidthValue">4 px</span>
+          </div>
+          <input type="range" id="eventBarWidth" min="2" max="6" step="1" class="fluent-range">
+        </div>
+
+        <div class="toggle-list">
+          <label class="toggle-item">
+            <div class="toggle-info">
+              <strong data-i18n="optEventBoldTitle">Bold Event Titles</strong>
+              <span data-i18n="optEventBoldDesc">Clearer readability at a glance</span>
+            </div>
+            <input type="checkbox" id="eventBoldTitle" class="fluent-toggle">
+          </label>
+
+          <label class="toggle-item">
+            <div class="toggle-info">
+              <strong data-i18n="optDimPastTitle">Dim Past Events</strong>
+              <span data-i18n="optDimPastDesc">Subtly fades events on past days</span>
+            </div>
+            <input type="checkbox" id="dimPastEvents" class="fluent-toggle">
+          </label>
+
+          <label class="toggle-item">
+            <div class="toggle-info">
+              <strong data-i18n="optEventHoverTitle">Hover Shadow &amp; Highlight</strong>
+              <span data-i18n="optEventHoverDesc">Events gently lift when hovering</span>
+            </div>
+            <input type="checkbox" id="eventHoverLift" class="fluent-toggle">
+          </label>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 3: CALENDAR (Interaction & Grid – Important -> Less Important)
+           ================================================================ -->
+      <section class="tab-panel" data-panel="calendar">
+        <div class="section-heading" data-i18n="secInteraction">Interaction</div>
+        <div class="toggle-list">
+          <label class="toggle-item">
+            <div class="toggle-info">
+              <strong data-i18n="optSelectBeforeCreateTitle">Select first, then "+ New event"</strong>
+              <span data-i18n="optSelectBeforeCreateDesc">Clicking or dragging on the empty grid selects the time without opening a popup immediately</span>
+            </div>
+            <input type="checkbox" id="selectBeforeCreate" class="fluent-toggle">
+          </label>
+
+          <label class="toggle-item">
+            <div class="toggle-info">
+              <strong data-i18n="optDaySelectionTitle">Select days by clicking date</strong>
+              <span data-i18n="optDaySelectionDesc">Highlights the day and jumps straight to it when switching views</span>
+            </div>
+            <input type="checkbox" id="enableDaySelection" class="fluent-toggle">
+          </label>
+
+          <label class="toggle-item">
+            <div class="toggle-info">
+              <strong data-i18n="optDisableMonthScrollTitle">Disable month scroll switching</strong>
+              <span data-i18n="optDisableMonthScrollDesc">Prevents accidental month changes when scrolling with the mouse wheel</span>
+            </div>
+            <input type="checkbox" id="disableMonthScroll" class="fluent-toggle">
+          </label>
+        </div>
+
+        <div class="section-heading" data-i18n="secTimeGrid">Time Grid &amp; Orientation</div>
+        <div class="toggle-list">
+          <label class="toggle-item">
+            <div class="toggle-info">
+              <strong data-i18n="optWorkingHoursTitle">Highlight Working Hours</strong>
+              <span data-i18n="optWorkingHoursDesc">Subtly shades hours outside your working schedule</span>
+            </div>
+            <input type="checkbox" id="workingHoursEnabled" class="fluent-toggle">
+          </label>
+        </div>
+
+        <div class="group sub-group time-range-row" id="workingHoursGroup" data-depends-on="workingHoursEnabled">
+          <div class="time-field">
+            <label for="workStartHour" data-i18n="labelWorkStart">Start</label>
+            <select id="workStartHour" class="fluent-select"></select>
+          </div>
+          <span class="time-sep" data-i18n="labelWorkTo">to</span>
+          <div class="time-field">
+            <label for="workEndHour" data-i18n="labelWorkEnd">End</label>
+            <select id="workEndHour" class="fluent-select"></select>
+          </div>
+        </div>
+
+        <div class="toggle-list">
+          <label class="toggle-item">
+            <div class="toggle-info">
+              <strong data-i18n="optHighlightTodayTitle">Highlight Today Column</strong>
+              <span data-i18n="optHighlightTodayDesc">Subtly tinted column and accent header for today</span>
+            </div>
+            <input type="checkbox" id="highlightToday" class="fluent-toggle">
+          </label>
+
+          <label class="toggle-item">
+            <div class="toggle-info">
+              <strong data-i18n="optShadeWeekendsTitle">Shade Weekdays</strong>
+              <span data-i18n="optShadeWeekendsDesc">Visually highlight chosen weekdays (e.g. weekend)</span>
+            </div>
+            <input type="checkbox" id="shadeWeekends" class="fluent-toggle">
+          </label>
+        </div>
+
+        <div class="group sub-group" id="weekendStrengthGroup" data-depends-on="shadeWeekends">
+          <label class="group-label" data-i18n="labelShadedDays">Selected Weekdays</label>
+          <div class="weekday-picker" id="shadedDaysPicker">
+            <button type="button" class="weekday-pill" data-day="1" data-i18n="dayShortMon">Mon</button>
+            <button type="button" class="weekday-pill" data-day="2" data-i18n="dayShortTue">Tue</button>
+            <button type="button" class="weekday-pill" data-day="3" data-i18n="dayShortWed">Wed</button>
+            <button type="button" class="weekday-pill" data-day="4" data-i18n="dayShortThu">Thu</button>
+            <button type="button" class="weekday-pill" data-day="5" data-i18n="dayShortFri">Fri</button>
+            <button type="button" class="weekday-pill" data-day="6" data-i18n="dayShortSat">Sat</button>
+            <button type="button" class="weekday-pill" data-day="0" data-i18n="dayShortSun">Sun</button>
+          </div>
+
+          <label class="group-label" data-i18n="labelWeekendColorMode">Shading Color</label>
+          <div class="segmented" data-setting="weekendShadeColorMode">
+            <button type="button" data-value="auto" data-i18n="weekendColorAuto">Neutral</button>
+            <button type="button" data-value="custom" data-i18n="weekendColorCustom">Custom</button>
+          </div>
+          <div class="custom-color-row" id="weekendCustomColorRow" data-depends-on="weekendShadeColorMode" data-depends-value="custom">
+            <span data-i18n="labelWeekendCustomColor">Custom color</span>
+            <div class="inline-color-wrap">
+              <span class="value-badge" id="weekendShadeColorHexLabel">#8A8886</span>
+              <input type="color" id="weekendShadeColorPicker" value="#8A8886">
+            </div>
+          </div>
+
+          <div class="row-between">
+            <label class="group-label" for="weekendShadeStrength" data-i18n="labelWeekendStrength">Shading Opacity</label>
+            <span class="value-badge" id="weekendShadeStrengthValue">6 %</span>
+          </div>
+          <input type="range" id="weekendShadeStrength" min="2" max="24" step="1" class="fluent-range">
+        </div>
+
+        <div class="toggle-list">
+          <label class="toggle-item">
+            <div class="toggle-info">
+              <strong data-i18n="optNowLineTitle">Custom "Now" Time Line</strong>
+              <span data-i18n="optNowLineDesc">Customize color and thickness of the current-time line</span>
+            </div>
+            <input type="checkbox" id="nowLineProminent" class="fluent-toggle">
+          </label>
+        </div>
+
+        <div class="group sub-group" id="nowLineOptionsGroup" data-depends-on="nowLineProminent">
+          <label class="group-label" data-i18n="labelNowLineColor">"Now" Line Color</label>
+          <div class="segmented" data-setting="nowLineColor">
+            <button type="button" data-value="accent" data-i18n="nowLineColorAccent">Accent</button>
+            <button type="button" data-value="red" data-i18n="nowLineColorRed">Signal Red</button>
+            <button type="button" data-value="custom" data-i18n="nowLineColorCustom">Custom</button>
+          </div>
+          <div class="custom-color-row" id="nowLineCustomColorRow" data-depends-on="nowLineColor" data-depends-value="custom">
+            <span data-i18n="labelNowLineCustomColor">Custom line color</span>
+            <div class="inline-color-wrap">
+              <span class="value-badge" id="nowLineCustomHexLabel">#D13438</span>
+              <input type="color" id="nowLineCustomColorPicker" value="#D13438">
+            </div>
+          </div>
+          <div class="row-between">
+            <label class="group-label" for="nowLineThickness" data-i18n="labelNowLineThickness">Line Thickness</label>
+            <span class="value-badge" id="nowLineThicknessValue">2 px</span>
+          </div>
+          <input type="range" id="nowLineThickness" min="1" max="6" step="1" class="fluent-range">
+        </div>
+
+        <div class="toggle-list">
+          <label class="toggle-item">
+            <div class="toggle-info">
+              <strong data-i18n="optCrispGridTitle">Crisp Grid Lines</strong>
+              <span data-i18n="optCrispGridDesc">Clearer dividing lines between hours and days</span>
+            </div>
+            <input type="checkbox" id="crispGridLines" class="fluent-toggle">
+          </label>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 4: INTERFACE (Bars & Cleanup – Important -> Less Important)
+           ================================================================ -->
+      <section class="tab-panel" data-panel="layout">
+        <div class="section-heading" data-i18n="secBars">Toolbar &amp; Header</div>
+        <div class="toggle-list">
+          <label class="toggle-item">
+            <div class="toggle-info">
+              <strong data-i18n="optRibbonTitle">Top Action Toolbar</strong>
+              <span data-i18n="optRibbonDesc">Quick buttons: + New event, Day, Week, Month, Year &amp; Schedule</span>
+            </div>
+            <input type="checkbox" id="showActionToolbar" class="fluent-toggle">
+          </label>
+
+          <label class="toggle-item" data-depends-on="showActionToolbar" data-depends-value="false">
+            <div class="toggle-info">
+              <strong data-i18n="optCreateBtnTitle">Primary "Create" Button</strong>
+              <span data-i18n="optCreateBtnDesc">Bold accent button instead of Google's floating plus button</span>
+            </div>
+            <input type="checkbox" id="accentCreateButton" class="fluent-toggle">
+          </label>
+
+          <label class="toggle-item">
+            <div class="toggle-info">
+              <strong data-i18n="optCompactHeaderTitle">Compact Header</strong>
+              <span data-i18n="optCompactHeaderDesc">Slimmer top bar for more calendar space</span>
+            </div>
+            <input type="checkbox" id="compactHeader" class="fluent-toggle">
+          </label>
+
+          <label class="toggle-item" data-depends-on="hideMiniCalendar" data-depends-value="false">
+            <div class="toggle-info">
+              <strong data-i18n="optMiniCalRangeTitle">Highlight Visible Days in Mini-Calendar</strong>
+              <span data-i18n="optMiniCalRangeDesc">Highlights all currently visible days in the left mini-calendar</span>
+            </div>
+            <input type="checkbox" id="highlightMiniCalRange" class="fluent-toggle">
+          </label>
+
+          <label class="toggle-item" data-depends-on="showActionToolbar">
+            <div class="toggle-info">
+              <strong data-i18n="optGearLinkTitle">Move Settings to Gear Menu (⚙)</strong>
+              <span data-i18n="optGearLinkDesc">Moves "Better UI - Settings" from the top right toolbar into Google's gear menu</span>
+            </div>
+            <input type="checkbox" id="linkSettingsInGearMenu" class="fluent-toggle">
+          </label>
+        </div>
+
+        <div class="section-heading" data-i18n="secHideGoogle">Hide Google Elements</div>
+        <div class="toggle-list">
+          <label class="toggle-item">
+            <div class="toggle-info">
+              <strong data-i18n="optHideUpgradeTitle">Hide Upgrade Button</strong>
+              <span data-i18n="optHideUpgradeDesc">Removes the "Upgrade" promo button in the top header</span>
+            </div>
+            <input type="checkbox" id="hideUpgradeButton" class="fluent-toggle">
+          </label>
+
+          <label class="toggle-item">
+            <div class="toggle-info">
+              <strong data-i18n="optHideRightPanelTitle">Hide Right Side Panel</strong>
+              <span data-i18n="optHideRightPanelDesc">Hides Keep, Tasks &amp; Contacts on the right edge</span>
+            </div>
+            <input type="checkbox" id="hideRightPanel" class="fluent-toggle">
+          </label>
+
+          <label class="toggle-item">
+            <div class="toggle-info">
+              <strong data-i18n="optHideMeetPeopleTitle">Hide "Search for people"</strong>
+              <span data-i18n="optHideMeetPeopleDesc">Removes the people search field from the left sidebar</span>
+            </div>
+            <input type="checkbox" id="hideMeetPeople" class="fluent-toggle">
+          </label>
+
+          <label class="toggle-item">
+            <div class="toggle-info">
+              <strong data-i18n="optHideHelpTitle">Hide Help Icon (?)</strong>
+              <span data-i18n="optHideHelpDesc">Removes the support button in the top right</span>
+            </div>
+            <input type="checkbox" id="hideHelpButton" class="fluent-toggle">
+          </label>
+
+          <label class="toggle-item">
+            <div class="toggle-info">
+              <strong data-i18n="optHideGeminiTitle">Hide Gemini Button</strong>
+              <span data-i18n="optHideGeminiDesc">Removes the AI button in the top header</span>
+            </div>
+            <input type="checkbox" id="hideGeminiButton" class="fluent-toggle">
+          </label>
+
+          <label class="toggle-item">
+            <div class="toggle-info">
+              <strong data-i18n="optHideAppsTitle">Hide Google Apps Menu</strong>
+              <span data-i18n="optHideAppsDesc">Removes the 9-dot app launcher in the top right</span>
+            </div>
+            <input type="checkbox" id="hideGoogleApps" class="fluent-toggle">
+          </label>
+
+          <label class="toggle-item">
+            <div class="toggle-info">
+              <strong data-i18n="optHideMiniCalTitle">Hide Mini-Calendar</strong>
+              <span data-i18n="optHideMiniCalDesc">Gives more room for your calendar list on the left</span>
+            </div>
+            <input type="checkbox" id="hideMiniCalendar" class="fluent-toggle">
+          </label>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 5: EXTRAS (Support, Export, Firefox Toolbar, Backup, CSS & Reset)
+           ================================================================ -->
+      <section class="tab-panel" data-panel="extras">
+        <div class="group support-card">
+          <div class="support-header">
+            <span class="support-title" data-i18n="secSupport">Enjoying the new calendar? 😊</span>
+          </div>
+          <div class="support-body">
+            <p class="support-desc" data-i18n="supportDesc1">Hello!</p>
+            <p class="support-desc" data-i18n="supportDesc2">Thanks for using my add-on! I hope you enjoy it. ❤️</p>
+            <p class="support-desc">
+              <span data-i18n="supportDesc3">Would you like to support my work?</span><br>
+              <span data-i18n="supportDesc4">A small tip is always greatly appreciated.</span><br>
+              <span data-i18n="supportDesc5">(No sign-up required!)</span>
+            </p>
+            <p class="support-desc">
+              <span data-i18n="supportDescEmail">Have new ideas or suggestions? Feel free to write to me:</span><br>
+              <a class="support-email" id="supportEmailLink" href="mailto:troggi.info@gmail.com">troggi.info@gmail.com</a>
+            </p>
+            <p class="support-desc"><span data-i18n="supportSignoff1">Best regards,</span><br><span data-i18n="supportSignoff2">Troggi</span></p>
+          </div>
+          <button type="button" class="btn-kofi" id="donateBtn" data-i18n="btnDonateKofi">💛 Support Troggi 💛</button>
+        </div>
+
+        <div class="section-heading" data-i18n="secExport">Calendar Export (Excel &amp; CSV)</div>
+        <div class="toggle-list">
+          <label class="toggle-item">
+            <div class="toggle-info">
+              <strong data-i18n="optEnableExportTitle">Enable Export Tool</strong>
+              <span data-i18n="optEnableExportDesc">Shows the Export button in the toolbar and export actions</span>
+            </div>
+            <input type="checkbox" id="enableExportTool" class="fluent-toggle">
+          </label>
+        </div>
+
+        <div class="group sub-group" id="exportToolGroup" data-depends-on="enableExportTool">
+          <div class="row-between">
+            <label class="group-label" data-i18n="labelVisibleEvents">Visible Events</label>
+            <span class="value-badge" id="exportEventCount"></span>
+          </div>
+          <p class="hint-text" data-i18n="exportHint">Open the desired week or month in Google Calendar, then download the visible events as Excel/CSV or copy cells directly.</p>
+          <div class="action-row">
+            <button type="button" class="btn-secondary" id="refreshEventsBtn" data-i18n="btnRefreshEvents">↻ Refresh</button>
+          </div>
+          <div class="export-events-list" id="exportEventsList">
+            <div class="export-empty" data-i18n="exportEmptyInitial">Click "Refresh" to load visible events.</div>
+          </div>
+          <div class="export-actions">
+            <button type="button" class="btn-primary" id="downloadExcelBtn" data-i18n="btnDownloadExcel">Download Excel (.xlsx)</button>
+            <button type="button" class="btn-secondary" id="downloadCsvBtn" data-i18n="btnDownloadCsv">Download CSV (.csv)</button>
+            <button type="button" class="btn-secondary" id="copyCellsBtn" data-i18n="btnCopyCells">Copy Cells (Excel / Sheets)</button>
+          </div>
+        </div>
+
+        <div class="section-heading" data-i18n="secFirefoxToolbar">Firefox Toolbar</div>
+        <div class="toggle-list">
+          <label class="toggle-item">
+            <div class="toggle-info">
+              <strong data-i18n="optPinnedModeTitle">Pinned Google Calendar</strong>
+              <span data-i18n="optPinnedModeDesc">Clicking the Firefox toolbar icon opens a new Google Calendar tab directly</span>
+            </div>
+            <input type="checkbox" id="pinnedToolbarMode" class="fluent-toggle">
+          </label>
+
+          <label class="toggle-item" data-depends-on="pinnedToolbarMode">
+            <div class="toggle-info">
+              <strong data-i18n="optPinnedFocusTitle">Focus existing calendar tab</strong>
+              <span data-i18n="optPinnedFocusDesc">Switches to an already open calendar tab (and pins it) instead of opening a new tab</span>
+            </div>
+            <input type="checkbox" id="pinnedFocusExisting" class="fluent-toggle">
+          </label>
+
+          <label class="toggle-item">
+            <div class="toggle-info">
+              <strong data-i18n="optLiveDateIconTitle">Today's date on Firefox icon</strong>
+              <span data-i18n="optLiveDateIconDesc">Displays the current day number directly on the toolbar icon</span>
+            </div>
+            <input type="checkbox" id="showLiveDateIcon" class="fluent-toggle">
+          </label>
+        </div>
+
+        <div class="group sub-group info-note" id="pinnedToolbarHint" data-depends-on="pinnedToolbarMode">
+          <span><strong data-i18n="pinnedHintTitle">Pin in Firefox:</strong> <span data-i18n="pinnedHintBody">If the icon is not yet visible at the top right, click the Extensions button (🧩) → gear icon next to "Better UI for Google Calendar" → "Pin to Toolbar". Clicking it opens Google Calendar (right-click for Settings).</span></span>
+        </div>
+
+        <div class="section-heading" data-i18n="secBackupAdvanced">Backup &amp; Advanced</div>
+        <div class="group">
+          <label class="group-label" data-i18n="labelBackupSettings">Backup Settings</label>
+          <div class="action-row">
+            <button type="button" class="btn-secondary" id="exportBtn" data-i18n="btnExportJson">Export JSON</button>
+            <button type="button" class="btn-secondary" id="importBtn" data-i18n="btnImportJson">Import JSON</button>
+            <input type="file" id="importFile" accept=".json,application/json" hidden>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="row-between">
+            <label class="group-label" for="customCss" data-i18n="labelCustomCss">Custom CSS (optional)</label>
+            <button type="button" class="btn-link" id="applyCustomCssBtn" data-i18n="btnApplyCss">Apply</button>
+          </div>
+          <textarea id="customCss" class="fluent-textarea" rows="3" data-i18n-placeholder="customCssPlaceholder" placeholder="/* Custom CSS for calendar.google.com */"></textarea>
+        </div>
+
+        <div class="group">
+          <button type="button" class="btn-danger" id="resetBtn" data-i18n="btnResetAll">Reset all settings</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Status Toast -->
+    <footer class="footer">
+      <span class="status-text" id="statusText" data-i18n="footerDefaultStatus">Changes apply live immediately</span>
+      <button type="button" class="btn-open-cal" id="openCalBtn" data-i18n="btnOpenCalendar">Open Calendar ↗</button>
+    </footer>
+  </div>
+
+  <script src="../shared/defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+.idea/
+
+# Build & Packaging artifacts
+web-ext-artifacts/
+dist/
+*.zip
+*.xpi
+
+# Dependencies & Logs
+node_modules/
+npm-debug.log*

@@ -1,0 +1,336 @@
+{
+  "extName": {
+    "message": "Better UI for Google Calendar",
+    "description": "Name der Erweiterung im Firefox Add-on-Manager und auf AMO."
+  },
+  "extDescription": {
+    "message": "Modernes, vollständig anpassbares UI für Google Kalender mit Werkzeugleiste, Tagesauswahl, Termin-Tags, Excel/CSV-Export, Scroll-Sperre und Schnellstart-Symbol.",
+    "description": "Kurzbeschreibung der Erweiterung."
+  },
+  "settingsTitle": {
+    "message": "Better UI - Einstellungen",
+    "description": "Haupttitel des Einstellungsfensters und Drawers."
+  },
+  "settingsTitlePaused": {
+    "message": "Better UI - Einstellungen (Pausiert)",
+    "description": "Eintrag im Zahnrad-Menü wenn pausiert."
+  },
+  "brandSubtitle": {
+    "message": "Google Calendar"
+  },
+  "masterSwitchTitle": {
+    "message": "Better UI ein-/ausschalten"
+  },
+  "closeLabel": {
+    "message": "Schließen"
+  },
+  "livePreviewAria": {
+    "message": "Live-Vorschau"
+  },
+  "previewCalendar": {
+    "message": "Kalender"
+  },
+  "previewNewEvent": {
+    "message": "+ Neuer Termin"
+  },
+  "previewToday": {
+    "message": "Heute"
+  },
+  "previewEvent1": {
+    "message": "Team-Sync"
+  },
+  "previewEvent2": {
+    "message": "Design Review"
+  },
+  "previewSat": {
+    "message": "Sa"
+  },
+  "previewEvent3": {
+    "message": "Privat"
+  },
+
+  "tabDesign": { "message": "Design" },
+  "tabEvents": { "message": "Termine" },
+  "tabCalendar": { "message": "Kalender" },
+  "tabLayout": { "message": "Oberfläche" },
+  "tabExtras": { "message": "Extras" },
+
+  "labelPresets": { "message": "Schnell-Vorlagen" },
+  "presetClassicBlue": { "message": "Klassisch Blau" },
+  "presetModernLight": { "message": "Modern Hell" },
+  "presetDarkPro": { "message": "Dark Pro" },
+  "presetMinimalFocus": { "message": "Minimal Fokus" },
+
+  "labelTheme": { "message": "Farbschema (Theme)" },
+  "themeLight": { "message": "Hell" },
+  "themeDark": { "message": "Dunkel" },
+  "themeAuto": { "message": "System" },
+
+  "labelAccentColor": { "message": "Akzentfarbe" },
+  "labelCustomColor": { "message": "Eigene Farbe wählen" },
+  "accentDefaultBlue": { "message": "Standard Blau" },
+  "accentClassicBlue": { "message": "Klassisch Blau" },
+  "accentIndigo": { "message": "Indigo" },
+  "accentEmerald": { "message": "Smaragd" },
+  "accentTeal": { "message": "Petrol" },
+  "accentCoral": { "message": "Koralle" },
+  "accentCrimson": { "message": "Karmesin" },
+  "accentSlate": { "message": "Schiefer" },
+
+  "labelHeaderStyle": { "message": "Kopfzeilen-Stil" },
+  "headerStyleAccent": { "message": "Akzentfarbe" },
+  "headerStyleNeutral": { "message": "Neutral" },
+
+  "labelDensity": { "message": "UI-Dichte" },
+  "densityCompact": { "message": "Kompakt" },
+  "densityStandard": { "message": "Standard" },
+  "densityComfortable": { "message": "Komfortabel" },
+
+  "labelFontFamily": { "message": "Schriftart" },
+  "fontSegoe": { "message": "Segoe UI (Fluent)" },
+  "fontSystem": { "message": "System-Schrift (Modern)" },
+  "fontGoogle": { "message": "Google Sans (Standard behalten)" },
+
+  "labelBorderRadius": { "message": "Eckenradius" },
+
+  "labelEventStyle": { "message": "Termin-Darstellung" },
+  "eventStyleSoft": { "message": "Sanft + Balken" },
+  "eventStyleRich": { "message": "Kräftig" },
+  "eventStyleSolid": { "message": "Vollfläche" },
+
+  "optEnableEventTagsTitle": { "message": "Termin-Tags aktivieren" },
+  "optEnableEventTagsDesc": { "message": "Eigene farbige Tags beim Erstellen & Bearbeiten auswählen" },
+  "labelCustomTags": { "message": "Eigene Termin-Tags" },
+  "tagCountOne": {
+    "message": "$COUNT$ Tag",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "tagCountOther": {
+    "message": "$COUNT$ Tags",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "tagColorTitle": { "message": "Tag-Farbe wählen" },
+  "tagChangeColorTitle": { "message": "Tag-Farbe ändern" },
+  "tagDeleteTitle": { "message": "Tag löschen" },
+  "tagNamePlaceholder": { "message": "Neuer Tag-Name…" },
+  "btnAddTag": { "message": "+ Tag" },
+
+  "optTintAllDayTitle": { "message": "Ganztägige Termine färben Tag ein" },
+  "optTintAllDayDesc": { "message": "Tönt den ganzen Tag transparent in der Farbe des Ganztages-Termins" },
+  "labelAllDayTintStrength": { "message": "Ganztages-Tönung (Deckkraft)" },
+  "labelEventFontSize": { "message": "Schriftgröße Termine" },
+  "labelEventBarWidth": { "message": "Linker Akzent-Balken" },
+
+  "optEventBoldTitle": { "message": "Fette Termin-Titel" },
+  "optEventBoldDesc": { "message": "Klarere Lesbarkeit auf einen Blick" },
+  "optDimPastTitle": { "message": "Vergangene Termine abdunkeln" },
+  "optDimPastDesc": { "message": "Vergangene Tage werden dezent blasser dargestellt" },
+  "optEventHoverTitle": { "message": "Hover-Schatten & Hervorhebung" },
+  "optEventHoverDesc": { "message": "Termine heben sich beim Darüberfahren leicht ab" },
+
+  "secInteraction": { "message": "Bedienung" },
+  "optSelectBeforeCreateTitle": { "message": "Erst markieren, dann „+ Neuer Termin“" },
+  "optSelectBeforeCreateDesc": { "message": "Klick/Ziehen im leeren Kalender markiert die Zeit ohne sofortiges Popup" },
+  "optDaySelectionTitle": { "message": "Tage per Klick auf Datum auswählen" },
+  "optDaySelectionDesc": { "message": "Markiert den Tag und springt beim Ansichts-Wechsel direkt dorthin" },
+  "optDisableMonthScrollTitle": { "message": "Monatswechsel per Mausrad sperren" },
+  "optDisableMonthScrollDesc": { "message": "Verhindert versehentliches Blättern beim Scrollen in der Monatsansicht" },
+
+  "secTimeGrid": { "message": "Zeitraster & Orientierung" },
+  "optWorkingHoursTitle": { "message": "Arbeitszeiten hervorheben" },
+  "optWorkingHoursDesc": { "message": "Zeiten außerhalb der Arbeitszeit dezent abdunkeln" },
+  "labelWorkStart": { "message": "Beginn" },
+  "labelWorkTo": { "message": "bis" },
+  "labelWorkEnd": { "message": "Ende" },
+
+  "optHighlightTodayTitle": { "message": "Heute-Spalte hervorheben" },
+  "optHighlightTodayDesc": { "message": "Dezent getönte Spalte & Akzent-Kopfzeile für heute" },
+  "optShadeWeekendsTitle": { "message": "Wochentage einfärben" },
+  "optShadeWeekendsDesc": { "message": "Bestimmte Wochentage (z. B. Wochenende) optisch abheben" },
+  "labelShadedDays": { "message": "Ausgewählte Wochentage" },
+  "dayShortMon": { "message": "Mo" },
+  "dayShortTue": { "message": "Di" },
+  "dayShortWed": { "message": "Mi" },
+  "dayShortThu": { "message": "Do" },
+  "dayShortFri": { "message": "Fr" },
+  "dayShortSat": { "message": "Sa" },
+  "dayShortSun": { "message": "So" },
+  "labelWeekendColorMode": { "message": "Tönungsfarbe" },
+  "weekendColorAuto": { "message": "Neutral" },
+  "weekendColorCustom": { "message": "Eigene" },
+  "labelWeekendCustomColor": { "message": "Eigene Farbe" },
+  "labelWeekendStrength": { "message": "Tönungsstärke" },
+
+  "optNowLineTitle": { "message": "Individuelle „Jetzt“-Zeitlinie" },
+  "optNowLineDesc": { "message": "Farbe und Dicke der aktuellen Zeitlinie anpassen" },
+  "labelNowLineColor": { "message": "Farbe der „Jetzt“-Linie" },
+  "nowLineColorAccent": { "message": "Akzentfarbe" },
+  "nowLineColorRed": { "message": "Signalrot" },
+  "nowLineColorCustom": { "message": "Eigene" },
+  "labelNowLineCustomColor": { "message": "Eigene Linienfarbe" },
+  "labelNowLineThickness": { "message": "Dicke der Zeitlinie" },
+
+  "optCrispGridTitle": { "message": "Klare Rasterlinien" },
+  "optCrispGridDesc": { "message": "Deutlichere Trennlinien zwischen Stunden & Tagen" },
+
+  "secBars": { "message": "Werkzeug- & Kopfleiste" },
+  "optRibbonTitle": { "message": "Werkzeugleiste oben" },
+  "optRibbonDesc": { "message": "Direkt-Knöpfe: + Neuer Termin, Tag, Woche, Monat, Jahr & Terminübersicht" },
+  "optCreateBtnTitle": { "message": "Primärer „Erstellen“-Button" },
+  "optCreateBtnDesc": { "message": "Kräftiger Akzent-Button statt Google-Plus-Kreis" },
+  "optCompactHeaderTitle": { "message": "Kompakte Kopfleiste" },
+  "optCompactHeaderDesc": { "message": "Schlankere Menüleiste für mehr Kalenderfläche" },
+  "optMiniCalRangeTitle": { "message": "Ausgewählte Tage im Mini-Kalender" },
+  "optMiniCalRangeDesc": { "message": "Markiert links alle aktuell sichtbaren Tage" },
+  "optGearLinkTitle": { "message": "Einstellungen ins Zahnrad-Menü (⚙) verschieben" },
+  "optGearLinkDesc": { "message": "Verschiebt „Better UI - Einstellungen“ von oben rechts ins Google-Zahnrad-Menü" },
+
+  "secHideGoogle": { "message": "Google-Elemente ausblenden" },
+  "optHideUpgradeTitle": { "message": "Upgrade-Button ausblenden" },
+  "optHideUpgradeDesc": { "message": "Entfernt den „Upgrade“-Werbeknopf oben rechts in der Kopfleiste" },
+  "optHideRightPanelTitle": { "message": "Rechte Google-Leiste ausblenden" },
+  "optHideRightPanelDesc": { "message": "Blendet Keep, Aufgaben & Kontakte rechts aus" },
+  "optHideMeetPeopleTitle": { "message": "„Personen suchen“ ausblenden" },
+  "optHideMeetPeopleDesc": { "message": "Entfernt das Suchfeld links in der Seitenleiste" },
+  "optHideHelpTitle": { "message": "Hilfe-Symbol (?) ausblenden" },
+  "optHideHelpDesc": { "message": "Entfernt den Support-Button oben rechts" },
+  "optHideGeminiTitle": { "message": "Gemini-Button ausblenden" },
+  "optHideGeminiDesc": { "message": "Entfernt den KI-Button in der Kopfleiste" },
+  "optHideAppsTitle": { "message": "Google-Apps-Menü ausblenden" },
+  "optHideAppsDesc": { "message": "Entfernt das 9-Punkte-Menü oben rechts" },
+  "optHideMiniCalTitle": { "message": "Mini-Kalender ausblenden" },
+  "optHideMiniCalDesc": { "message": "Mehr Platz für die eigene Kalenderliste links" },
+
+  "secExport": { "message": "Kalender-Export (Excel & CSV)" },
+  "optEnableExportTitle": { "message": "Export-Funktion aktivieren" },
+  "optEnableExportDesc": { "message": "Zeigt den Export-Button in der Werkzeugleiste & die Export-Optionen" },
+  "labelVisibleEvents": { "message": "Sichtbare Termine" },
+  "eventCountOne": {
+    "message": "$COUNT$ Termin",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "eventCountOther": {
+    "message": "$COUNT$ Termine",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "exportHint": { "message": "Öffne die gewünschte Woche oder den Monat in Google Kalender und lade die Termine als Excel/CSV herunter oder kopiere sie direkt." },
+  "btnRefreshEvents": { "message": "↻ Aktualisieren" },
+  "exportEmptyInitial": { "message": "Klicke auf „Aktualisieren“, um sichtbare Termine zu laden." },
+  "exportLoading": { "message": "Lade sichtbare Termine…" },
+  "exportEmptyNone": { "message": "Keine sichtbaren Termine gefunden. Bitte Google Kalender in einer Woche/einem Monat öffnen und aktualisieren." },
+  "exportUntitled": { "message": "(Ohne Titel)" },
+  "exportAllDay": { "message": "Ganztägig" },
+  "btnDownloadExcel": { "message": "Excel herunterladen (.xlsx)" },
+  "btnDownloadCsv": { "message": "CSV herunterladen (.csv)" },
+  "btnCopyCells": { "message": "Zellen kopieren (Excel / Sheets)" },
+  "exportColTitle": { "message": "Titel" },
+  "exportColStart": { "message": "Beginn" },
+  "exportColEnd": { "message": "Ende" },
+  "exportColLocation": { "message": "Ort" },
+  "exportColDescription": { "message": "Beschreibung" },
+  "exportColOrganizer": { "message": "Organisator" },
+  "exportColGuests": { "message": "Gäste" },
+  "exportSheetName": { "message": "Kalender-Export" },
+
+  "secFirefoxToolbar": { "message": "Firefox-Symbolleiste" },
+  "optPinnedModeTitle": { "message": "Pinned Google Calendar" },
+  "optPinnedModeDesc": { "message": "Klick aufs Firefox-Icon öffnet direkt einen neuen Google-Kalender-Tab" },
+  "optPinnedFocusTitle": { "message": "Bestehenden Kalender-Tab fokussieren" },
+  "optPinnedFocusDesc": { "message": "Springt zum bereits offenen Kalender-Tab (und pinnt ihn), statt einen neuen Tab zu öffnen" },
+  "optLiveDateIconTitle": { "message": "Heutiges Datum auf Firefox-Icon" },
+  "optLiveDateIconDesc": { "message": "Zeigt die aktuelle Tageszahl direkt auf dem Symbolleisten-Icon" },
+  "pinnedHintTitle": { "message": "Anpinnen in Firefox:" },
+  "pinnedHintBody": { "message": "Falls das Icon oben rechts noch nicht sichtbar ist, klicke auf das Puzzle-Symbol (🧩) → Zahnrad neben „Better UI for Google Calendar“ → „An Symbolleiste anheften“. Danach öffnet ein Klick Google Kalender (Rechtsklick fürs Menü)." },
+
+  "secBackupAdvanced": { "message": "Sicherung & Erweitert" },
+  "labelBackupSettings": { "message": "Einstellungen sichern" },
+  "btnExportJson": { "message": "JSON Exportieren" },
+  "btnImportJson": { "message": "JSON Importieren" },
+  "labelCustomCss": { "message": "Eigenes CSS (optional)" },
+  "btnApplyCss": { "message": "Anwenden" },
+  "customCssPlaceholder": { "message": "/* Eigenes CSS für calendar.google.com */" },
+  "btnResetAll": { "message": "Alle Einstellungen zurücksetzen" },
+
+  "secSupport": { "message": "Gefällt dir der neue Kalender? 😊" },
+  "supportDesc1": { "message": "Hallo!" },
+  "supportDesc2": { "message": "Schön, dass du mein Add-on nutzt! Ich hoffe, es gefällt dir. ❤️" },
+  "supportDesc3": { "message": "Du möchtest meine Arbeit unterstützen?" },
+  "supportDesc4": { "message": "Über ein kleines Trinkgeld freue ich mich natürlich sehr." },
+  "supportDesc5": { "message": "(Keine Anmeldung nötig!)" },
+  "supportDescEmail": { "message": "Hast du neue Ideen oder Verbesserungsvorschläge? Schreib mir gerne:" },
+  "supportSignoff1": { "message": "Liebe Grüsse" },
+  "supportSignoff2": { "message": "Troggi" },
+  "btnDonateKofi": { "message": "💛 Troggi unterstützen 💛" },
+
+  "footerDefaultStatus": { "message": "Änderungen wirken sofort live" },
+  "btnOpenCalendar": { "message": "Kalender öffnen ↗" },
+
+  "statusSaved": { "message": "Gespeichert" },
+  "statusEnabled": { "message": "Better UI aktiviert" },
+  "statusPaused": { "message": "Better UI pausiert" },
+  "statusAccentPrefix": {
+    "message": "Akzent: $NAME$",
+    "placeholders": { "name": { "content": "$1" } }
+  },
+  "statusAccentUpdated": { "message": "Akzentfarbe aktualisiert" },
+  "statusNowLineColorUpdated": { "message": "Linienfarbe aktualisiert" },
+  "statusFontUpdated": { "message": "Schriftart geändert" },
+  "statusWorkingHoursUpdated": { "message": "Arbeitszeit aktualisiert" },
+  "statusPresetApplied": {
+    "message": "Vorlage „$NAME$“ angewendet",
+    "placeholders": { "name": { "content": "$1" } }
+  },
+  "statusTagColorUpdated": { "message": "Tag-Farbe aktualisiert" },
+  "statusTagUpdated": { "message": "Tag aktualisiert" },
+  "statusTagDeleted": { "message": "Tag gelöscht" },
+  "statusTagAdded": {
+    "message": "Tag „$NAME$“ hinzugefügt",
+    "placeholders": { "name": { "content": "$1" } }
+  },
+  "statusEventsLoadedOne": {
+    "message": "$COUNT$ Termin geladen",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "statusEventsLoadedOther": {
+    "message": "$COUNT$ Termine geladen",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "statusNoEventsToExport": { "message": "Keine Termine zum Exportieren" },
+  "statusNoEventsToCopy": { "message": "Keine Termine zum Kopieren" },
+  "statusCsvDownloaded": { "message": "CSV heruntergeladen" },
+  "statusExcelDownloaded": { "message": "Excel (.xlsx) heruntergeladen" },
+  "statusCellsCopied": { "message": "Zellen in Zwischenablage kopiert!" },
+  "statusCopyFailed": { "message": "Kopieren fehlgeschlagen" },
+  "statusCssApplied": { "message": "Eigenes CSS angewendet" },
+  "statusSettingsExported": { "message": "Einstellungen exportiert" },
+  "statusSettingsImported": { "message": "Einstellungen importiert" },
+  "statusInvalidJson": { "message": "Ungültige JSON-Datei" },
+  "statusResetDone": { "message": "Auf Standard zurückgesetzt" },
+
+  "ribbonAriaLabel": { "message": "Better UI Werkzeugleiste" },
+  "ribbonNewEvent": { "message": "Neuer Termin" },
+  "ribbonDay": { "message": "Tagesansicht" },
+  "ribbonWeek": { "message": "Woche" },
+  "ribbonMonth": { "message": "Monat" },
+  "ribbonYear": { "message": "Jahr" },
+  "ribbonAgenda": { "message": "Terminübersicht" },
+  "ribbonExport": { "message": "Export" },
+
+  "tagBarLabel": { "message": "Tag:" },
+  "tagBarSave": { "message": "Speichern" },
+
+  "menuOpenSettings": { "message": "Better UI - Einstellungen öffnen" },
+  "menuExportEvents": { "message": "Termine exportieren (Excel / CSV)" },
+  "tooltipPinnedFocus": {
+    "message": "Google Calendar ($DATE$) – Klick fokussiert Kalender-Tab, Rechtsklick für Einstellungen",
+    "placeholders": { "date": { "content": "$1" } }
+  },
+  "tooltipPinnedNewTab": {
+    "message": "Google Calendar ($DATE$) – Klick öffnet neuen Kalender-Tab, Rechtsklick für Einstellungen",
+    "placeholders": { "date": { "content": "$1" } }
+  },
+  "tooltipDefault": {
+    "message": "Better UI - Einstellungen ($DATE$)",
+    "placeholders": { "date": { "content": "$1" } }
+  }
+}
